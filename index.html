@@ -1,0 +1,3036 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Indovina il Fattappòsta! — Pesco Sannita</title>
+  <meta name="description" content="60 oggetti misteriosi di una volta, 25 tesori reali del Museo della Civiltà Contadina e 6 missioni da fare in famiglia. A cura di Associazione Culturale Pesclum e Biblioteca Comunale di Pesco Sannita." />
+
+  <!-- PWA Meta & Icons -->
+  <meta name="theme-color" content="#FAF6EE" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Fattappòsta!" />
+  <link id="pwa-manifest-link" rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="img/logo-biblioteca.png" />
+  <link rel="apple-touch-icon" href="img/logo-biblioteca.png" />
+
+  <!-- Open Graph / WhatsApp / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Indovina il Fattappòsta! — Pesco Sannita" />
+  <meta property="og:description" content="Scopri con Codino e Paccozzella 60 oggetti misteriosi di una volta, ascolta il dialetto pescolano e sblocca 6 missioni per tutta la famiglia!" />
+  <meta property="og:image" content="img/og-fattapposta.png" />
+  <meta property="og:locale" content="it_IT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Indovina il Fattappòsta! — Pesco Sannita" />
+  <meta name="twitter:description" content="60 oggetti misteriosi di Pesco Sannita, 25 tesori reali del Museo e 6 missioni di famiglia." />
+  <meta name="twitter:image" content="img/og-fattapposta.png" />
+
+  <!-- Google Fonts: Fredoka (titoli e pescolano con accenti nitidi) & Plus Jakarta Sans (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pergamena: '#FAF6EE',
+              carta: '#FFFFFF',
+              bordo: '#E8DFD1',
+              antracite: '#231F20',
+              salvia: '#3D6B57',
+              terracotta: '#D95D39',
+              ocra: '#F4B942',
+            },
+            fontFamily: {
+              display: ['Fredoka', 'system-ui', 'sans-serif'],
+              sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              board: '0 4px 0 #E5DAC8',
+              'board-sm': '0 3px 0 #E5DAC8',
+              'cta': '0 4px 0 #B34424',
+              'salvia': '0 4px 0 #2A4D3E',
+              'ocra': '0 4px 0 #C99120',
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Mappa foto reali del Museo (opzionale: zero errori se non presente) -->
+  <script>window.MUSEO_IMG_MAP = window.MUSEO_IMG_MAP || {};</script>
+  <script src="museo_map.js" onerror="window.MUSEO_IMG_MAP = window.MUSEO_IMG_MAP || {};"></script>
+
+  <style>
+    :root {
+      --bg-pergamena: #FAF6EE;
+      --ink-antracite: #231F20;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #EFE8DB;
+      color: var(--ink-antracite);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    /* App Shell Solo Mobile: 100% su smartphone, cornice elegante 430px centrata su desktop */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-pergamena);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 480px) {
+      body {
+        background-image: radial-gradient(#DED4C3 1px, transparent 1px);
+        background-size: 20px 20px;
+        padding: 16px 0;
+      }
+      .app-shell {
+        min-height: calc(100dvh - 32px);
+        max-height: calc(100dvh - 32px);
+        border-radius: 32px;
+        border: 4px solid #E5DAC8;
+        box-shadow: 0 24px 60px rgba(35, 31, 32, 0.14);
+        overflow: hidden;
+      }
+    }
+
+    .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+
+    /* Area scrollabile principale */
+    .app-main {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav {
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    /* Griglia Soffitta bloccata a 2 colonne identiche */
+    .soffitta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* Animazioni ludiche */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSoft 3.2s ease-in-out infinite;
+    }
+
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shakeSoft 0.42s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(217, 93, 57, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(217, 93, 57, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 93, 57, 0); }
+    }
+    .speaking-pulse {
+      animation: pulseRing 1.1s ease-out infinite;
+    }
+
+    /* Coriandoli leggeri */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      top: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* Pattern decorativo per card fallback */
+    .pattern-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.28) 2px, transparent 2px);
+      background-size: 16px 16px;
+    }
+
+    /* Pulsante tattile stile gioco da tavolo */
+    .btn-tactile {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-tactile:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14) !important;
+    }
+
+    /* Stampa pulita solo per il Diploma Finale */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-diploma, #printable-diploma * {
+        visibility: visible !important;
+      }
+      #printable-diploma {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 32px !important;
+        background: #FAF6EE !important;
+        border: 8px double #D95D39 !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+
+    <!-- ==================== HEADER FISSO ==================== -->
+    <header id="app-header" class="hidden sticky top-0 z-30 bg-[#FAF6EE]/95 backdrop-blur-md border-b-2 border-[#E8DFD1] px-4 py-3 flex items-center justify-between gap-2">
+      <button onclick="showWelcome()" class="flex items-center gap-2 text-left group focus:outline-none" aria-label="Torna alla schermata iniziale">
+        <div class="w-9 h-9 rounded-2xl bg-[#D95D39] text-white flex items-center justify-center shadow-board-sm group-active:scale-95 transition">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-[15px] text-[#231F20]">Fattappòsta!</div>
+          <div class="text-[11px] font-semibold text-[#6E655F]">Pesco Sannita</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btn-header-install" onclick="handleInstallClick()" class="hidden w-9 h-9 rounded-full bg-[#FDF0EB] border-2 border-[#D95D39]/40 flex items-center justify-center text-[#D95D39] shadow-sm active:scale-95 transition" title="Installa App sul telefono" aria-label="Installa App">
+          <i data-lucide="download" class="w-4 h-4"></i>
+        </button>
+
+        <button onclick="openCreditsModal()" class="w-9 h-9 rounded-full bg-white border-2 border-[#E8DFD1] flex items-center justify-center text-[#3D6B57] shadow-sm active:scale-95 transition" title="Crediti e Associazione" aria-label="Informazioni e Loghi">
+          <i data-lucide="info" class="w-4 h-4"></i>
+        </button>
+
+        <button onclick="switchTab('soffitta')" class="flex items-center gap-1 bg-white border-2 border-[#E8DFD1] rounded-full px-2.5 py-1.5 shadow-sm active:scale-95 transition" title="Oggetti scoperti">
+          <i data-lucide="star" class="w-4 h-4 text-[#F4B942] fill-[#F4B942]"></i>
+          <span id="header-progress" class="font-display font-bold text-sm text-[#231F20]">0/60</span>
+        </button>
+
+        <button id="btn-audio-toggle" onclick="toggleAudio()" class="w-9 h-9 rounded-full bg-white border-2 border-[#E8DFD1] flex items-center justify-center text-[#231F20] shadow-sm active:scale-95 transition" aria-label="Attiva o disattiva audio">
+          <i id="icon-audio" data-lucide="volume-2" class="w-4 h-4 text-[#3D6B57]"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== CONTENUTO DINAMICO ==================== -->
+    <main id="app-main" class="app-main px-4 pt-4"></main>
+
+    <!-- ==================== BOTTOM BAR SOLO MOBILE ==================== -->
+    <nav id="bottom-nav" class="hidden bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-white/95 backdrop-blur-md border-t-2 border-[#E8DFD1] px-2 pt-2">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('stanze')" data-tab="stanze" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <i data-lucide="map" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-bold">Stanze</span>
+        </button>
+        <button onclick="switchTab('sfida')" data-tab="sfida" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <i data-lucide="flame" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-bold">Sfida</span>
+        </button>
+        <button onclick="switchTab('soffitta')" data-tab="soffitta" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <i data-lucide="book-open" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-bold">Soffitta</span>
+        </button>
+        <button onclick="switchTab('missioni')" data-tab="missioni" class="nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <span id="mission-dot" class="hidden absolute top-1 right-4 w-2.5 h-2.5 rounded-full bg-[#D95D39] ring-2 ring-white"></span>
+          <i data-lucide="award" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-bold">Missioni</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== MODAL GENERICO (Dettagli, Missioni, Diploma, Crediti, PWA) ==================== -->
+    <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-[#231F20]/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeModal()">
+      <div id="modal-box" class="w-full max-w-[430px] max-h-[90dvh] bg-[#FAF6EE] rounded-t-3xl sm:rounded-3xl border-t-4 sm:border-4 border-[#E8DFD1] overflow-y-auto p-5 animate-pop shadow-2xl">
+        <!-- Popolato via JS -->
+      </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX ZOOM FOTO MUSEO / ILLUSTRAZIONE ==================== -->
+    <div id="lightbox-overlay" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4" onclick="closeLightbox()">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/20 text-white flex items-center justify-center backdrop-blur-md">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75dvh] rounded-2xl shadow-2xl object-contain border-4 border-white/20 bg-[#FAF6EE]" onclick="event.stopPropagation()" />
+      <div id="lightbox-caption" class="mt-4 text-center text-white font-display text-lg px-4"></div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#231F20] text-white text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 whitespace-nowrap animate-pop">
+      <i data-lucide="sparkles" class="w-4 h-4 text-[#F4B942]"></i>
+      <span id="toast-msg"></span>
+    </div>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. LOGHI ISTITUZIONALI (PESCLUM & BIBLIOTECA COMUNALE) + AVATAR MASCOTTE
+       Caricano prima i file PNG reali in img/ (o nella cartella principale)
+       e in caso di assenza mostrano una replica SVG vettoriale nitida.
+       ========================================================================= */
+    const PESCLUM_LOGO_SVG = `
+      <svg viewBox="0 0 220 245" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Associazione Culturale Pesclum">
+        <circle cx="110" cy="94" r="76" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+        <!-- Torre stilizzata di Pesco Sannita -->
+        <path d="M88 122 V52 Q110 38 132 52 V102" fill="none" stroke="#111111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="88" y1="68" x2="132" y2="68" stroke="#111111" stroke-width="7.5"/>
+        <rect x="106.5" y="79" width="7" height="14" rx="3.5" fill="#111111"/>
+        <!-- Profilo roccioso a gradoni -->
+        <path d="M64 140 L82 124 H108 L122 102 H146 L166 126" fill="none" stroke="#111111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Testo Pesclum Associazione Culturale -->
+        <text x="110" y="206" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="38" fill="#111111">Pesclum</text>
+        <text x="110" y="232" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18.5" fill="#111111">Associazione Culturale</text>
+      </svg>`;
+
+    const BIBLIOTECA_LOGO_SVG = `
+      <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Biblioteca Comunale di Pesco Sannita">
+        <circle cx="110" cy="110" r="104" fill="#F9F27E" stroke="#111111" stroke-width="3.5"/>
+        <!-- Tetto nero -->
+        <path d="M34 80 L110 42 L186 80" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Base libreria -->
+        <rect x="38" y="156" width="144" height="8" rx="1" fill="#111111"/>
+        <!-- Libri colorati -->
+        <rect x="40" y="92" width="16" height="68" rx="4" fill="#EC5358" stroke="#111111" stroke-width="2"/>
+        <path d="M48 142 V108 M48 134 L43 128 M48 134 L53 128 M48 124 L43 118 M48 124 L53 118 M48 114 L44 109 M48 114 L52 109" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="57" y="84" width="14" height="76" rx="4" fill="#FBF8EE" stroke="#111111" stroke-width="2"/>
+        <rect x="72" y="94" width="15" height="66" rx="4" fill="#1A627A" stroke="#111111" stroke-width="2"/>
+        <rect x="88" y="86" width="9" height="74" rx="3" fill="#EBE7A2" stroke="#111111" stroke-width="2"/>
+        <rect x="98" y="90" width="16" height="70" rx="4" fill="#F1CB42" stroke="#111111" stroke-width="2"/>
+        <path d="M106 142 V108 M106 134 L101 128 M106 134 L111 128 M106 124 L101 118 M106 124 L111 118 M106 114 L102 109 M106 114 L110 109" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="115" y="96" width="15" height="64" rx="4" fill="#FBE5CE" stroke="#111111" stroke-width="2"/>
+        <rect x="131" y="84" width="15" height="76" rx="4" fill="#9BD6CE" stroke="#111111" stroke-width="2"/>
+        <rect x="147" y="95" width="13" height="65" rx="4" fill="#F5DC93" stroke="#111111" stroke-width="2"/>
+        <rect x="161" y="85" width="10" height="75" rx="3" fill="#EC5358" stroke="#111111" stroke-width="2"/>
+        <g transform="rotate(-10 179 130)">
+          <rect x="172" y="98" width="13" height="62" rx="4" fill="#FBF8EE" stroke="#111111" stroke-width="2"/>
+        </g>
+        <!-- Testo Biblioteca Comunale -->
+        <text x="110" y="182" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14.5" fill="#111111">Biblioteca Comunale</text>
+        <text x="110" y="199" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="14.5" fill="#111111">di Pesco Sannita</text>
+      </svg>`;
+
+    const PARTNER_LOGO_CONFIG = {
+      pesclum: {
+        alt: 'Associazione Culturale Pesclum',
+        candidates: ['img/logo-pesclum.png', 'img/logo nero.png', 'logo nero.png', 'img/pesclum.png'],
+        svg: PESCLUM_LOGO_SVG
+      },
+      biblioteca: {
+        alt: 'Biblioteca Comunale di Pesco Sannita',
+        candidates: [
+          'img/logo-biblioteca.png',
+          'img/Logo Biblioteca pesco sannita - Classico - con fondo.png',
+          'Logo Biblioteca pesco sannita - Classico - con fondo.png',
+          'img/biblioteca.png'
+        ],
+        svg: BIBLIOTECA_LOGO_SVG
+      }
+    };
+
+    window.handlePartnerLogoError = function(imgEl, key) {
+      const cfg = PARTNER_LOGO_CONFIG[key];
+      if (!cfg) return;
+      const nextIdx = Number(imgEl.getAttribute('data-idx') || 0) + 1;
+      if (nextIdx < cfg.candidates.length) {
+        imgEl.setAttribute('data-idx', String(nextIdx));
+        imgEl.src = cfg.candidates[nextIdx];
+        return;
+      }
+      imgEl.outerHTML = cfg.svg;
+    };
+
+    function renderPartnerLogo(key, sizeClass = 'w-14 h-14') {
+      const cfg = PARTNER_LOGO_CONFIG[key];
+      if (!cfg) return '';
+      return `
+        <div class="${sizeClass} shrink-0 flex items-center justify-center overflow-hidden">
+          <img
+            src="${cfg.candidates[0]}"
+            alt="${cfg.alt}"
+            data-idx="0"
+            class="w-full h-full object-contain"
+            onerror="handlePartnerLogoError(this, '${key}')"
+          />
+        </div>`;
+    }
+
+    const CODINO_SVG = `
+      <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Codino la volpina">
+        <circle cx="60" cy="60" r="56" fill="#FFF2DC" stroke="#E8DFD1" stroke-width="4"/>
+        <path d="M84 96 C106 90 112 66 98 54 C91 48 84 56 84 68 C84 79 78 88 74 92 Z" fill="#E6722E"/>
+        <path d="M98 54 C106 60 105 70 96 74 C93 67 93 60 98 54 Z" fill="#FFFDF8"/>
+        <path d="M26 52 L22 18 L52 34 Z" fill="#E6722E" stroke="#231F20" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M30 46 L27 26 L45 36 Z" fill="#FFD4B2"/>
+        <path d="M94 52 L98 18 L68 34 Z" fill="#E6722E" stroke="#231F20" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M90 46 L93 26 L75 36 Z" fill="#FFD4B2"/>
+        <ellipse cx="60" cy="64" rx="34" ry="29" fill="#E6722E" stroke="#231F20" stroke-width="2.5"/>
+        <path d="M26 67 C28 84 44 93 60 93 C76 93 92 84 94 67 C82 70 72 64 60 72 C48 64 38 70 26 67 Z" fill="#FFFDF8"/>
+        <circle cx="46" cy="59" r="5.5" fill="#231F20"/>
+        <circle cx="44.2" cy="57" r="2" fill="#FFFFFF"/>
+        <circle cx="74" cy="59" r="5.5" fill="#231F20"/>
+        <circle cx="72.2" cy="57" r="2" fill="#FFFFFF"/>
+        <ellipse cx="37" cy="70" rx="5" ry="3" fill="#F8A89A" opacity="0.7"/>
+        <ellipse cx="83" cy="70" rx="5" ry="3" fill="#F8A89A" opacity="0.7"/>
+        <ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#231F20"/>
+        <path d="M53 77 Q60 83 67 77" fill="none" stroke="#231F20" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M38 92 Q60 100 82 92 L78 104 Q60 110 42 104 Z" fill="#3D6B57" stroke="#231F20" stroke-width="2"/>
+      </svg>`;
+
+    const PACCOZZELLA_SVG = `
+      <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Paccozzella">
+        <circle cx="60" cy="60" r="56" fill="#E9F3EE" stroke="#E8DFD1" stroke-width="4"/>
+        <path d="M44 26 C38 14 54 10 60 16 C66 10 82 14 76 26 Z" fill="#FFFFFF" stroke="#231F20" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M60 22 C65 22 98 76 96 86 C94 95 26 95 24 86 C22 76 55 22 60 22 Z" fill="#F4C762" stroke="#231F20" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M60 30 C64 36 82 68 85 78" fill="none" stroke="#FFE59E" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+        <path d="M35 89 L35 83 M47 90 L47 84 M60 90 L60 84 M73 90 L73 84 M85 89 L85 83" stroke="#D99B29" stroke-width="2" stroke-linecap="round"/>
+        <path d="M40 84 Q60 79 80 84 L82 94 Q60 99 38 94 Z" fill="#D95D39" stroke="#231F20" stroke-width="2"/>
+        <circle cx="50" cy="61" r="4.8" fill="#231F20"/>
+        <circle cx="48.5" cy="59.3" r="1.8" fill="#FFFFFF"/>
+        <circle cx="70" cy="61" r="4.8" fill="#231F20"/>
+        <circle cx="68.5" cy="59.3" r="1.8" fill="#FFFFFF"/>
+        <ellipse cx="42" cy="69" rx="4.5" ry="2.8" fill="#E87A64" opacity="0.65"/>
+        <ellipse cx="78" cy="69" rx="4.5" ry="2.8" fill="#E87A64" opacity="0.65"/>
+        <path d="M53 70 Q60 77 67 70" fill="none" stroke="#231F20" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`;
+
+    function renderMascotAvatar(who, sizeClass = 'w-14 h-14') {
+      const isCodino = who === 'codino';
+      const src = isCodino ? 'img/codino.png' : 'img/paccozzella.png';
+      const alt = isCodino ? 'Codino' : 'Paccozzella';
+      const fallbackId = isCodino ? 'codino' : 'paccozzella';
+      return `
+        <div class="${sizeClass} rounded-full overflow-hidden shrink-0 bg-white border-2 border-[#E8DFD1] shadow-sm flex items-center justify-center relative">
+          <img src="${src}" alt="${alt}" class="w-full h-full object-cover" onerror="this.outerHTML = ( '${fallbackId}' === 'codino' ? CODINO_SVG : PACCOZZELLA_SVG )" />
+        </div>`;
+    }
+
+    /* =========================================================================
+       2. LE 5 STANZE (12 OGGETTI CIASCUNA = 60 SCHEDE TOTALI)
+       ========================================================================= */
+    const ROOMS = [
+      {
+        id: 'cucina',
+        nome: 'La Cucina e la Tavola',
+        sottotitolo: 'Pentole, pasta fatta a mano e profumo di pane',
+        colore: '#D95D39',
+        bgSoft: '#FDF0EB',
+        icona: 'utensils'
+      },
+      {
+        id: 'casa',
+        nome: 'La Casa e i Segreti',
+        sottotitolo: 'Usanze domestiche, luci a olio e porte curiose',
+        colore: '#3D6B57',
+        bgSoft: '#ECF4F0',
+        icona: 'home'
+      },
+      {
+        id: 'campi',
+        nome: 'I Campi, il Grano e gli Animali',
+        sottotitolo: 'Mietitura, aia, pollaio e vita contadina',
+        colore: '#C5892A',
+        bgSoft: '#FCF5E6',
+        icona: 'wheat'
+      },
+      {
+        id: 'botteghe',
+        nome: 'Fiume, Botteghe e Mestieri',
+        sottotitolo: 'Fabbri, frantoi, cantine e giochi nel bosco',
+        colore: '#4A6FA5',
+        bgSoft: '#EDF2FA',
+        icona: 'hammer'
+      },
+      {
+        id: 'feste',
+        nome: 'Feste, Giochi e Tesori del Museo',
+        sottotitolo: 'Dolci dei bimbi, sfide in piazza e antichi cimeli',
+        colore: '#8E4A84',
+        bgSoft: '#F6EEF5',
+        icona: 'party-popper'
+      }
+    ];
+
+    /* =========================================================================
+       3. TUTTE E 60 LE SCHEDE DAL LIBRO DI MARIO D'AGOSTINO + 25 SCHEDE MUSEO
+       ========================================================================= */
+    const CARDS = [
+      // ---------------- STANZA 1: LA CUCINA E LA TAVOLA (12) ----------------
+      {
+        id: 'vacilotto', stanza: 'cucina', parola: 'Vacilòtto', pronuncia: 'va-ci-lòt-to', museoId: null, imgFiles: ['vacilotto.jpg'],
+        corretta: "Un grosso piatto di terracotta messo al centro della tavola da cui mangiava insieme tutta la famiglia.",
+        errate: [
+          "Un piatto fondo di creta usato solo per far lievitare il lievito madre.",
+          "Un bacile di terracotta dove si lasciava raffreddare il latte appena munto."
+        ],
+        spiegazione: "Fino agli anni '50 nelle famiglie pescolane si mangiava tutti insieme da un unico grande piatto di terracotta al centro del tavolo. Per questo esiste il proverbio: «La pècura p'abbelà perdìu lu mórzo» (chi chiacchiera troppo a tavola resta digiuno)!",
+        nonni: "Chiedi ai nonni se ricordano quando si mangiava tutti insieme nel vacilòtto!"
+      },
+      {
+        id: 'varulera', stanza: 'cucina', parola: 'Varulèra', pronuncia: 'va-ru-lè-ra', museoId: 15, imgFiles: ['varulera.jpg'],
+        corretta: "Una padella tutta bucherellata usata per arrostire le castagne sul fuoco.",
+        errate: [
+          "Un colino di ferro forato per scolare la pasta fatta in casa.",
+          "Una teglia bucherellata per far asciugare i pomodori al sole."
+        ],
+        spiegazione: "I fori sul fondo della varulèra lasciavano passare il calore vivo della brace per abbrustolire bene le castagne nelle sere d'autunno.",
+        nonni: "Chiedi a nonno o nonna se hanno mai arrostito le castagne nella varulèra sul camino!"
+      },
+      {
+        id: 'cantra', stanza: 'cucina', parola: 'Càntra', pronuncia: 'càn-tra', museoId: null, imgFiles: ['cantra.jpg'],
+        corretta: "Un recipiente di terracotta a forma di cono tagliato, usato in cucina per piccoli impasti.",
+        errate: [
+          "Un vaso di terracotta per conservare lo strutto salato d'inverno.",
+          "Un mortaio di creta usato per pestare aglio, sale ed erbe."
+        ],
+        spiegazione: "Il suo nome viene addirittura dal greco antico e dal latino «cantharus»! Era comodissima per preparare piccoli impasti in casa.",
+        nonni: "Chiedi in famiglia se qualcuno ha mai usato la càntra di terracotta in cucina!"
+      },
+      {
+        id: 'lainaturo', stanza: 'cucina', parola: 'Lainatùro', pronuncia: 'lai-na-tù-ro', museoId: 13, imgFiles: ['lainaturo.jpg'],
+        corretta: "Il mattarello di legno usato per stendere sottile la sfoglia della pasta (la làina).",
+        errate: [
+          "Un rullo di legno per schiacciare le castagne lesse sul tagliere.",
+          "Un bastone cilindrico per girare l'impasto del pane nella madia."
+        ],
+        spiegazione: "Con il lainatùro si stendeva la «làina», cioè la sfoglia di pasta fatta a mano prima di ritagliare paccozze, cicatégli o tagliolini!",
+        nonni: "Chiedi a nonna qual è il segreto per stendere bene la sfoglia con il lainatùro!"
+      },
+      {
+        id: 'tauliglio', stanza: 'cucina', parola: 'Taulìglio', pronuncia: 'tau-lì-glio', museoId: null, imgFiles: ['tauliglio.jpg'],
+        corretta: "La spianatoia quadrata di legno per fare la pasta (e per far asciugare al sole la conserva di pomodoro).",
+        errate: [
+          "Un vassoio piatto di legno per portare il pane caldo dal forno.",
+          "Un'asse di legno dove si lasciava intiepidire la polenta appena cotta."
+        ],
+        spiegazione: "In estate sul taulìglio non si stendeva solo la pasta: si spalmava il passato di pomodoro salato e si lasciava al sole per preparare la conserva!",
+        nonni: "Chiedi ai nonni se hanno mai visto preparare la conserva di pomodoro al sole sul taulìglio!"
+      },
+      {
+        id: 'panarella', stanza: 'cucina', parola: 'Panarèlla', pronuncia: 'pa-na-rèl-la', museoId: 3, imgFiles: ['panarella.jpg'],
+        corretta: "Un cestino di vimini in cui si lasciava lievitare la pasta avvolta in un tovagliolo prima di infornare il pane.",
+        errate: [
+          "Un cestino intrecciato per raccogliere i fichi e i pomodori nell'orto.",
+          "Una cesta rotonda appesa al muro per tenere al fresco il formaggio."
+        ],
+        spiegazione: "Ogni pagnotta aveva la sua panarèlla: il vimini intrecciato faceva respirare l'impasto mentre cresceva al caldo.",
+        nonni: "Chiedi ai nonni che profumo aveva il pane appena sfornato dalle panarèlle!"
+      },
+      {
+        id: 'dacceri', stanza: 'cucina', parola: 'Daccéri', pronuncia: 'dac-cé-ri', museoId: 26, imgFiles: ['dacceri.jpg'],
+        corretta: "Il tagliere di legno usato in cucina per tagliare e preparare i cibi.",
+        errate: [
+          "Un sottopentola di legno spesso per poggiare i paioli bollenti.",
+          "Un'asse di legno su cui si mettevano a sgocciolare i formaggi freschi."
+        ],
+        spiegazione: "Un robusto pezzo di legno che non mancava mai vicino al focolare, consumato al centro da anni di tagli e preparazioni.",
+        nonni: "Chiedi a nonna se usa ancora un vecchio daccéri di legno in cucina!"
+      },
+      {
+        id: 'adaccialardo', stanza: 'cucina', parola: 'Adaccialàrdo', pronuncia: 'a-dac-cia-làr-do', museoId: null, imgFiles: ['adaccialardo.jpg'],
+        corretta: "Una mannaia usata per tritare finemente il lardo o la carne sul tagliere.",
+        errate: [
+          "Una lama pesante usata per tagliare le forme dure di caciocavallo.",
+          "Un coltello largo per raschiare la crosta bruciata dal fondo del forno."
+        ],
+        spiegazione: "Il verbo «adaccià» in pescolano significa proprio tritare e sminuzzare: da qui il nome di questo speciale coltello pesante.",
+        nonni: "Chiedi ai nonni se conoscono il verbo «adaccià» e cosa si trita sull'adaccialàrdo!"
+      },
+      {
+        id: 'maceneglio', stanza: 'cucina', parola: 'Macenéglio', pronuncia: 'ma-ce-né-glio', museoId: 12, imgFiles: ['maceneglio.jpg'],
+        corretta: "Il macinino a mano per ridurre in polvere caffè, pepe o spezie.",
+        errate: [
+          "Un piccolo mulino domestico per macinare il grano del pane.",
+          "Un tritatutto a manovella usato solo per noci e mandorle del torrone."
+        ],
+        spiegazione: "Si girava la manovella a mano e la polvere profumata scendeva nel cassettino sotto: svegliava tutta la casa col profumo del caffè!",
+        nonni: "Chiedi ai nonni se giravano la manovella del macenéglio da bambini!"
+      },
+      {
+        id: 'casularo', stanza: 'cucina', parola: 'Casulàro', pronuncia: 'ca-su-là-ro', museoId: null, imgFiles: ['casularo.jpg'],
+        corretta: "Una tavola sospesa al soffitto su cui si mettevano a stagionare le forme di formaggio al sicuro dai topi.",
+        errate: [
+          "Un ripiano appeso al soffitto per far asciugare i piatti lavati.",
+          "Una mensola sospesa dove si conservavano al fresco le mele d'inverno."
+        ],
+        spiegazione: "Appendendolo in alto con corde o fili di ferro, l'aria circolava bene intorno al formaggio e nessun topolino riusciva ad arrivarci!",
+        nonni: "Chiedi ai nonni dove tenevano a stagionare il formaggio nelle case di una volta!"
+      },
+      {
+        id: 'stoiaucchi', stanza: 'cucina', parola: 'Stoiaùcchi', pronuncia: 'sto-ia-ùc-chi', museoId: null, imgFiles: ['stoiaucchi.jpg'],
+        corretta: "Il tovagliolo di stoffa usato a tavola per pulirsi la bocca.",
+        errate: [
+          "Un panno di tela pesante usato per coprire la pasta mentre lievita.",
+          "Uno strofinaccio ricamato usato solo per asciugare i bicchieri della festa."
+        ],
+        spiegazione: "Il nome significa letteralmente «pulisci-bocca»: allora i tovaglioli di carta non esistevano e ognuno aveva il suo di stoffa!",
+        nonni: "Chiedi ai nonni se dicono ancora «stoiaùcchi» invece di tovagliolo!"
+      },
+      {
+        id: 'fressora', stanza: 'cucina', parola: 'Fressóra', pronuncia: 'fres-só-ra', museoId: 31, imgFiles: ['fressora.jpg'],
+        corretta: "La padella (e anche un piatto tipico pescolano con maiale, peperoni sott'aceto e patate fritte).",
+        errate: [
+          "Una padella di ferro usata solo per tostare i semi di zucca sul camino.",
+          "Un tegame basso usato esclusivamente per cuocere i dolci di Pasqua."
+        ],
+        spiegazione: "A Pesco esiste perfino il modo di dire scherzoso «Fressó', ca me tigni!» (padella, bada che mi tingi!), detto a chi fa il saputello!",
+        nonni: "Chiedi a nonna come prepara la vera fressóra pescolana!"
+      },
+
+      // ---------------- STANZA 2: LA CASA E I SEGRETI DI FAMIGLIA (12) ----------------
+      {
+        id: 'attarulo', stanza: 'casa', parola: '’Attarùlo', pronuncia: 'at-ta-rù-lo', museoId: null, imgFiles: ['attarulo.jpg'],
+        corretta: "La gattaiola: una piccola apertura nella parte bassa della porta per far entrare e uscire il gatto da solo.",
+        errate: [
+          "Un'apertura in basso nella porta per far scolare via l'acqua piovana.",
+          "Uno sportello basso per lasciare il pane caldo al mattino senza bussare."
+        ],
+        spiegazione: "In pescolano la gatta si chiama «’atta»: l’attarùlo era il passaggio segreto dei gatti ritagliato proprio nell'uscio di legno!",
+        nonni: "Chiedi ai nonni se la porta della loro vecchia casa aveva un ’attarùlo!"
+      },
+      {
+        id: 'preola', stanza: 'casa', parola: 'Préola', pronuncia: 'préo-la', museoId: null, imgFiles: ['preula.jpg', 'preola.jpg', 'preulone.jpg'],
+        corretta: "Un basso sgabello rustico di legno usato in casa per sedersi vicino al focolare o durante le faccende quotidiane.",
+        errate: [
+          "Un poggiapiedi di legno usato solo per riuscire a salire sui letti alti.",
+          "Un piccolo banchetto da falegname usato per segare i rami più sottili."
+        ],
+        spiegazione: "Bassa, robusta e facilissima da spostare con una mano sola, la préola (o préula) non mancava mai accanto al camino o davanti all'uscio nelle sere d'estate!",
+        nonni: "Chiedi ai nonni se avevano una vecchia préola di legno vicino al camino!"
+      },
+      {
+        id: 'cciappa', stanza: 'casa', parola: 'Cciàppa', pronuncia: 'cciàp-pa', museoId: null, imgFiles: ['cciappa.jpg'],
+        corretta: "Un oggetto di latta a forma di cuore legato in vita dalle donne per infilarci uno dei ferri mentre facevano la calza.",
+        errate: [
+          "Un medaglione di latta portafortuna appeso alla culla dei neonati.",
+          "Un piccolo portacandela di metallo da appendere accanto al letto."
+        ],
+        spiegazione: "Con quattro ferri da calza serviva una terza mano: così le nonne usavano questo piccolo cuore di latta legato alla cintura!",
+        nonni: "Chiedi a nonna se sa ancora fare la calza con i quattro ferri e se ha mai visto una cciàppa!"
+      },
+      {
+        id: 'mantelletto', stanza: 'casa', parola: 'Mantellètto', pronuncia: 'man-tel-lèt-to', museoId: null, imgFiles: ['mantelletto.jpg'],
+        corretta: "Un piccolo abbaino lasciato completamente aperto sul tetto per far entrare liberamente i colombi in soffitta.",
+        errate: [
+          "Una piccola apertura sul tetto fatta per far uscire il fumo del camino.",
+          "Un mini-tetto di tegole costruito per riparare dal vento le campane."
+        ],
+        spiegazione: "Era una specie di porta nel tetto fatta apposta per i colombi torraioli, così potevano nidificare al riparo nella soffitta.",
+        nonni: "Chiedi ai nonni se sui vecchi tetti del centro storico si vedono ancora i mantellètti!"
+      },
+      {
+        id: 'cannela', stanza: 'casa', parola: 'Cannéla a ógliu bóno', pronuncia: 'can-né-la a ó-gliu bó-no', museoId: 9, imgFiles: ['cannela.jpg'],
+        corretta: "Una lucerna che faceva luce bruciando olio d'oliva invece della cera o dell'elettricità.",
+        errate: [
+          "Un piccolo bricco di metallo usato per scaldare l'olio per i fritti.",
+          "Un dosatore con beccuccio per versare l'olio sul pane abbrustolito."
+        ],
+        spiegazione: "Prima della luce elettrica (discussa in Consiglio comunale a Pesco all'inizio del Novecento), le case si illuminavano con queste lucerne!",
+        nonni: "Chiedi ai nonni cosa facevano la sera quando mancava la corrente elettrica!"
+      },
+      {
+        id: 'manticetto', stanza: 'casa', parola: 'Manticètto', pronuncia: 'man-ti-cèt-to', museoId: 25, imgFiles: ['manticetto.jpg'],
+        corretta: "Un soffiatoio a mantice usato per ravvivare il fuoco del camino (oppure l'inzolfatoio per le viti).",
+        errate: [
+          "Un soffietto usato dai falegnami per togliere la segatura dai mobili.",
+          "Una pompa a mano usata per gonfiare gli otri di pelle del vino."
+        ],
+        spiegazione: "Bastavano due colpi con le maniglie del manticètto per mandare un soffio d'aria sulla brace e far ripartire la fiamma!",
+        nonni: "Chiedi ai nonni come si accendeva e si teneva vivo il fuoco nel camino d'inverno!"
+      },
+      {
+        id: 'mastriglio', stanza: 'casa', parola: 'Mastrìglio', pronuncia: 'ma-strì-glio', museoId: null, imgFiles: ['mastriglio.jpg'],
+        corretta: "Una trappola costruita per catturare i topi in casa o in cantina.",
+        errate: [
+          "Una piccola gabbietta di legno per portare i pulcini al mercato.",
+          "Una cassetta aerata per far stagionare i salumi in cantina."
+        ],
+        spiegazione: "Nelle cantine e nei depositi di grano era importantissimo proteggere le provviste, e il mastrìglio era il guardiano notturno.",
+        nonni: "Chiedi ai nonni come venivano protette le provviste in cantina un tempo!"
+      },
+      {
+        id: 'maschetto', stanza: 'casa', parola: 'Maschètto', pronuncia: 'ma-schèt-to', museoId: 166, imgFiles: ['maschetto.jpg'],
+        corretta: "Il lucchetto di ferro usato per chiudere porte, cassepanche o cantine.",
+        errate: [
+          "Un peso di ferro appeso dietro la porta per farla richiudere da sola.",
+          "Un gancio forgiato dal fabbro per appendere i secchi al pozzo."
+        ],
+        spiegazione: "Erano lucchetti pesantissimi forgiati a mano dal fabbro, con chiavi enormi che sembravano uscite da un castello medievale!",
+        nonni: "Chiedi ai nonni se conservano ancora qualche vecchio maschètto con la sua chiave gigante!"
+      },
+      {
+        id: 'cecene', stanza: 'casa', parola: 'Cécene', pronuncia: 'cé-ce-ne', museoId: 51, imgFiles: ['cecene.jpg'],
+        corretta: "Una piccola anfora di terracotta con due manici e bocca stretta per portare l'acqua da bere nei campi.",
+        errate: [
+          "Un orciolo di terracotta usato in cantina per conservare l'olio nuovo.",
+          "Una brocca da tavola usata solo per servire il vino nelle feste."
+        ],
+        spiegazione: "Era la borraccia naturale di una volta: la terracotta traspirava un pochino e manteneva l'acqua freschissima anche sotto il sole d'agosto!",
+        nonni: "Chiedi ai nonni se hanno mai bevuto l'acqua fresca direttamente dal cécene!"
+      },
+      {
+        id: 'quartara', stanza: 'casa', parola: 'Quartàra', pronuncia: 'quar-tà-ra', museoId: null, imgFiles: ['quartara.jpg'],
+        corretta: "Un grande recipiente di creta o di rame con due manici che le donne portavano sulla testa per prendere l'acqua alla fontana.",
+        errate: [
+          "Un grande vaso di terracotta usato per misurare il mosto in vendemmia.",
+          "Un recipiente di creta in cui si conservavano i fagioli secchi d'inverno."
+        ],
+        spiegazione: "Prima che arrivasse l'acqua corrente in tutte le case, andare alla fontana con la quartàra in equilibrio sulla testa era una vera arte!",
+        nonni: "Chiedi a nonna qual era la fontana dove si andava ad attingere l'acqua con la quartàra!"
+      },
+      {
+        id: 'portazecchino', stanza: 'casa', parola: 'Portazecchìno', pronuncia: 'por-ta-zec-chì-no', museoId: null, imgFiles: ['portazecchino.jpg'],
+        corretta: "Il portamonete in cui si tenevano al sicuro gli spiccioli.",
+        errate: [
+          "Un astuccio di cuoio dove le donne tenevano aghi, ditale e bottoni.",
+          "Una piccola borsa di pelle usata dai pastori per tenere il tabacco."
+        ],
+        spiegazione: "Il nome ricorda gli antichi zecchini d'oro, anche se dentro di solito ci stavano i soldini per le spese di tutti i giorni!",
+        nonni: "Chiedi ai nonni quali erano le prime monete che tenevano nel loro portazecchìno!"
+      },
+      {
+        id: 'zompafossi', stanza: 'casa', parola: 'Cauzùni a zompafóssi', pronuncia: 'cau-zù-ni a zom-pa-fós-si', museoId: null, imgFiles: ['cauzuni.jpg', 'zompafossi.jpg'],
+        corretta: "Pantaloni troppo corti che lasciano scoperte le caviglie (chiamati così perché sembrano fatti apposta per saltare i fossi!).",
+        errate: [
+          "Pantaloni corti da lavoro cuciti apposta per entrare nei ruscelli.",
+          "Calzoni speciali indossati dai ragazzi solo durante le gare di corsa."
+        ],
+        spiegazione: "Quando i bambini crescevano in fretta, i pantaloni diventavano subito «a zompafóssi», cioè pronti per saltare pozzanghere e fossati!",
+        nonni: "Chiedi ai nonni se da piccoli si sentivano dire che avevano i cauzùni a zompafóssi!"
+      },
+
+      // ---------------- STANZA 3: I CAMPI, IL GRANO E GLI ANIMALI (12) ----------------
+      {
+        id: 'ennice', stanza: 'campi', parola: 'Énnice', pronuncia: 'én-ni-ce', museoId: null, imgFiles: ['ennice.jpg'],
+        corretta: "Un uovo finto messo nel nido per convincere la gallina a deporre lì il suo uovo vero.",
+        errate: [
+          "Un uovo speciale conservato sotto la cenere per farlo durare mesi.",
+          "Un uovo di gesso usato dalle nonne per rammendare i calzini bucati."
+        ],
+        spiegazione: "Un trucco furbissimo dei contadini: vedendo già un uovo nel posto giusto, la gallina si sentiva al sicuro e faceva lì il suo!",
+        nonni: "Chiedi ai nonni se usavano l'énnice nel pollaio (la masóna)!"
+      },
+      {
+        id: 'cappullo', stanza: 'campi', parola: 'Cappùllo', pronuncia: 'cap-pùl-lo', museoId: 119, imgFiles: ['cappullo.jpg'],
+        corretta: "Un ditale di cuoio che i mietitori infilavano sull'indice sinistro per non tagliarsi con la lama della falce.",
+        errate: [
+          "Una piccola guaina di cuoio per proteggere la punta della falce.",
+          "Un ditale di pelle usato dai calzolai per spingere gli aghi spessi."
+        ],
+        spiegazione: "Quando si mieteva il grano a mano con la falce, la mano sinistra stringeva gli steli: il cappùllo era lo scudo salvadita dei mietitori!",
+        nonni: "Chiedi a nonno se ha mai visto mietere il grano a mano con falce e cappùllo!"
+      },
+      {
+        id: 'mizzetto', stanza: 'campi', parola: 'Mizzètto', pronuncia: 'miz-zèt-to', museoId: 112, imgFiles: ['mizzetto.jpg'],
+        corretta: "Un recipiente (e unità di misura) pari a mezzo tomolo usato per misurare grano, legumi e cereali.",
+        errate: [
+          "Una cassetta di legno usata per portare le patate da seminare nei campi.",
+          "Un contenitore di legno usato nella stalla per dare la biada ai cavalli."
+        ],
+        spiegazione: "Il mizzètto indicava sia la cassetta di legno per misurare il grano sia un pezzo di terreno grande circa 1.666 metri quadrati!",
+        nonni: "Chiedi ai nonni se ricordano quanto grano entrava in un mizzètto o in un tomolo!"
+      },
+      {
+        id: 'chiantaturo', stanza: 'campi', parola: 'Chiantatùro', pronuncia: 'chian-ta-tù-ro', museoId: 122, imgFiles: ['chiantaturo.jpg'],
+        corretta: "Un cavicchio di legno appuntito per fare i buchi nel terreno e piantare semi e piantine (donato decorato anche alle spose!).",
+        errate: [
+          "Un picchetto di legno da piantare a terra per legare la corda delle capre.",
+          "Un bastoncino graduato per misurare la distanza giusta tra i solchi."
+        ],
+        spiegazione: "Fino ai primi del '900 il fidanzato regalava alla promessa sposa un chiantatùro lavorato artisticamente come simbolo di buon augurio!",
+        nonni: "Chiedi ai nonni se usano ancora un chiantatùro di legno per mettere le piantine nell'orto!"
+      },
+      {
+        id: 'arlata', stanza: 'campi', parola: 'Arlàta', pronuncia: 'ar-là-ta', museoId: null, imgFiles: ['arlata.jpg'],
+        corretta: "Una spatolina fissata alla base del pungolo per togliere la terra molle che restava attaccata all'aratro.",
+        errate: [
+          "Un lungo raschietto usato per togliere il muschio dai tronchi degli ulivi.",
+          "Una paletta dal manico lungo per scavare i piccoli canali d'irrigazione."
+        ],
+        spiegazione: "Quando la terra era umida si incollava all'aratro rallentando il lavoro: con l'arlàta il contadino la puliva in un attimo!",
+        nonni: "Chiedi a nonno com'erano fatti gli aratri di una volta prima dei trattori!"
+      },
+      {
+        id: 'ngunia', stanza: 'campi', parola: '’Ngùnia e Martèlla', pronuncia: 'ngù-nia e mar-tèl-la', museoId: 114, imgFiles: ['ngunia.jpg'],
+        corretta: "Una piccola incudine a piramide piantata a terra e il suo martello, usati dai falciatori per battere e affilare la lama della falce.",
+        errate: [
+          "Un'incudine portatile usata dai calzolai per ribattere i chiodi delle suole.",
+          "Gli attrezzi da campo usati per raddrizzare i cerchi di ferro delle ruote."
+        ],
+        spiegazione: "A Pesco si dice anche: «Quannu sî martégliu vatti, quannu sî ’ngùnia statte» (quando sei martello batti, quando sei incudine porta pazienza)!",
+        nonni: "Chiedi a nonno se ha mai sentito il tintinnio metallico della martèlla sulla ’ngùnia!"
+      },
+      {
+        id: 'corno', stanza: 'campi', parola: 'Córno', pronuncia: 'cór-no', museoId: 106, imgFiles: ['corno.jpg'],
+        corretta: "Un vero corno di bue appeso alla cintura dei falciatori per tenerci dentro la pietra bagnata per affilare la falce.",
+        errate: [
+          "Un corno svuotato usato come tromba per richiamare le pecore al pascolo.",
+          "Un contenitore appeso alla cintura per tenere il sale grosso da dare ai buoi."
+        ],
+        spiegazione: "Dentro il córno c'era un po' d'acqua per tenere sempre umida la cote (la pietra): così il falciatore affilava la lama senza tornare a casa!",
+        nonni: "Chiedi ai nonni se hanno mai visto il córno portacote appeso alla cintura dei falciatori!"
+      },
+      {
+        id: 'mazzocco', stanza: 'campi', parola: 'Mazzócco', pronuncia: 'maz-zóc-co', museoId: null, imgFiles: ['mazzocco.jpg'],
+        corretta: "Il correggiato: due bastoni legati insieme che si facevano ruotare per battere il grano o i legumi secchi sull'aia.",
+        errate: [
+          "Un bastone snodato usato per far cadere le olive e le noci dai rami alti.",
+          "Uno strumento di legno per schiacciare le zolle più dure prima di seminare."
+        ],
+        spiegazione: "Si impugnava il bastone lungo e si faceva girare l'altro a tempo, per separare i chicchi dalla paglia: serviva ritmo e attenzione alla testa!",
+        nonni: "Chiedi ai nonni se ricordano come si trebbiava sull'aia con il mazzócco!"
+      },
+      {
+        id: 'vaschera', stanza: 'campi', parola: 'Vaschèra', pronuncia: 'va-schè-ra', museoId: null, imgFiles: ['vaschera.jpg'],
+        corretta: "Una grossa cesta a forma di vasca, fissata in coppia sui fianchi di asini e muli per trasportare i covoni di grano.",
+        errate: [
+          "Una grande cesta intrecciata per portare il bucato fino al lavatoio.",
+          "Un cestone basso usato per raccogliere l'uva matura durante la vendemmia."
+        ],
+        spiegazione: "Chi non aveva il carro con i buoi usava due vaschère bilanciate ai lati del basto dell'asinello per portare il raccolto fino all'aia.",
+        nonni: "Chiedi ai nonni come si caricavano i covoni di grano sugli asini e sui muli!"
+      },
+      {
+        id: 'zabbattulo', stanza: 'campi', parola: 'Zabbàttulo', pronuncia: 'zab-bàt-tu-lo', museoId: null, imgFiles: ['zabbattulo.jpg'],
+        corretta: "Un gambale di tela che gli zappatori legavano alle gambe per non sporcarsi di terra i pantaloni.",
+        errate: [
+          "Una fascia di tela robusta usata per legare la bocca dei sacchi di grano.",
+          "Un rivestimento di stoffa per non far sfregare le corde sul dorso del mulo."
+        ],
+        spiegazione: "Una specie di parastinchi da lavoro contadino: teneva al riparo i pantaloni dal fango, dalle zolle e dai rovi!",
+        nonni: "Chiedi ai nonni cosa si indossava per andare a lavorare nei campi d'inverno!"
+      },
+      {
+        id: 'erpece', stanza: 'campi', parola: 'Érpece (Màngheno)', pronuncia: 'ér-pe-ce / màn-ghe-no', museoId: 135, imgFiles: ['erpece.jpg'],
+        corretta: "Un grande telaio rigido con tanti denti sotto, trascinato sui campi per rompere le zolle e spianare la terra.",
+        errate: [
+          "Un grosso rastrello trainato dai buoi per raccogliere tutto il fieno.",
+          "Una griglia pesante appoggiata sui mucchi di paglia contro il vento."
+        ],
+        spiegazione: "Dopo aver arato, il campo restava pieno di zolle grosse: passando l'érpece (o màngheno) la terra diventava soffice e pronta per i semi!",
+        nonni: "Chiedi a nonno se lo chiamavano érpece oppure màngheno!"
+      },
+      {
+        id: 'juo', stanza: 'campi', parola: 'Jùo', pronuncia: 'iù-o / ghiù-o', museoId: 149, imgFiles: ['juo.jpg'],
+        corretta: "Il giogo di legno che si posava sul collo di due buoi per farli camminare e tirare l'aratro o il carro insieme.",
+        errate: [
+          "Una trave sagomata che si metteva sulle spalle per portare due secchi d'acqua.",
+          "Una barra di legno per tenere fermo il carro quando veniva scaricato."
+        ],
+        spiegazione: "Il suo nome arriva diretto dal latino «iugum»! Era sagomato a mano per distribuire bene lo sforzo dei due buoi.",
+        nonni: "Chiedi ai nonni se hanno mai visto una coppia di buoi al lavoro con il jùo!"
+      },
+
+      // ---------------- STANZA 4: FIUME, BOTTEGHE E MESTIERI (12) ----------------
+      {
+        id: 'cannizzo', stanza: 'botteghe', parola: 'Cannìzzo', pronuncia: 'can-nìz-zo', museoId: null, imgFiles: ['cannizzo.jpg'],
+        corretta: "Una grande trappola di canne messa sul fondo del fiume tra due muretti di sassi per catturare le anguille.",
+        errate: [
+          "Un cono di canne intrecciate usato per filtrare il mosto in cantina.",
+          "Un cesto a imbuto usato per raccogliere le chiocciole dopo la pioggia."
+        ],
+        spiegazione: "Quando arrivava la prima piena d'autunno, l'acqua portava le anguille dentro la nassa di canne, da cui non riuscivano più a uscire!",
+        nonni: "Chiedi ai nonni se una volta si pescavano davvero le anguille nel fiume Tammaro!"
+      },
+      {
+        id: 'scuppettullo', stanza: 'botteghe', parola: 'Scuppettùllo', pronuncia: 'scup-pet-tùl-lo', museoId: null, imgFiles: ['scuppettullo.jpg'],
+        corretta: "Un giocattolo ricavato svuotando un ramo di sambuco, con cui i bambini sparavano piccole palline di stoppa bagnata.",
+        errate: [
+          "Un soffiatore di legno cavo usato per ravvivare le braci sotto la cenere.",
+          "Uno strumento di legno usato dai bottai per infilare i tappi di sughero."
+        ],
+        spiegazione: "I giocattoli non si compravano in negozio, si costruivano nel bosco! Togliendo il midollo tenero del sambuco si otteneva un perfetto tubicino.",
+        nonni: "Chiedi a nonno se da ragazzino sapeva costruire lo scuppettùllo di sambuco!"
+      },
+      {
+        id: 'fisculo', stanza: 'botteghe', parola: 'Fìsculo', pronuncia: 'fì-scu-lo', museoId: null, imgFiles: ['fisculo.jpg'],
+        corretta: "Un disco intrecciato di fibre vegetali su cui si stendeva la pasta delle olive prima di spremerla al frantoio per fare l'olio.",
+        errate: [
+          "Un disco di fibra intrecciata usato dai casari per far scolare il formaggio.",
+          "Un tappetino tondo intrecciato su cui si poggiavano i paioli bollenti."
+        ],
+        spiegazione: "I fìsculi si impilavano uno sull'altro sotto la pressa del frantoio: funzionavano da filtro naturale lasciando colare solo l'olio d'oliva dorato!",
+        nonni: "Chiedi ai nonni se sono mai stati in un antico frantoio con la torre di fìsculi!"
+      },
+      {
+        id: 'centrella', stanza: 'botteghe', parola: 'Centrélla', pronuncia: 'cen-trèl-la', museoId: null, imgFiles: ['centrella.jpg'],
+        corretta: "Un chiodino speciale (bulletta) fatto a mano dai fabbri pescolani per rinforzare le suole delle scarpe.",
+        errate: [
+          "Un chiodino di ferro forgiato a mano per fissare le tegole sui tetti.",
+          "Una borchia di ferro battuto per decorare bauli e portoni antichi."
+        ],
+        spiegazione: "I fabbri di Pesco ne facevano tre modelli diversi: pesulòtto (un colpo di martello), dojebbòtte (due colpi) e quattubbòtte (quattro colpi)!",
+        nonni: "Chiedi ai nonni che rumore facevano sul selciato le scarpe chiodate con le centrélle!"
+      },
+      {
+        id: 'scupuliglio', stanza: 'botteghe', parola: 'Scupulìglio', pronuncia: 'scu-pu-lì-glio', museoId: 2, imgFiles: ['scupuliglio.jpg'],
+        corretta: "Un mazzetto di miglio legato stretto con salici o fil di ferro, usato per pulire bene l'interno di botti e tini.",
+        errate: [
+          "Una scopetta di miglio usata solo per pulire la cenere dal forno del pane.",
+          "Un mazzetto legato stretto usato per spruzzare l'acqua sul bucato."
+        ],
+        spiegazione: "Prima della vendemmia le botti dovevano essere pulitissime per non rovinare il vino nuovo, e lo scupulìglio arrivava in ogni angolo!",
+        nonni: "Chiedi ai nonni come si preparavano le botti in cantina prima della vendemmia!"
+      },
+      {
+        id: 'seta', stanza: 'botteghe', parola: 'Séta', pronuncia: 'sé-ta', museoId: 34, imgFiles: ['seta.jpg'],
+        corretta: "Il buratto (staccio a maglie fitte) usato per separare la farina fine dalla crusca.",
+        errate: [
+          "Un setaccio a maglie fini usato nell'orto per ripulire la terra dai sassolini.",
+          "Un filtro rotondo usato in cantina per separare i vinaccioli dal mosto."
+        ],
+        spiegazione: "Si scuoteva a ritmo sopra la madia e la farina bianca cadeva giù come neve soffice, lasciando sopra la crusca più grossa.",
+        nonni: "Chiedi a nonna se ha mai setacciato la farina con la séta!"
+      },
+      {
+        id: 'pitaturo', stanza: 'botteghe', parola: 'Pitatùro', pronuncia: 'pi-ta-tù-ro', museoId: 160, imgFiles: ['pitaturo.jpg'],
+        corretta: "Una speciale roncola a manico corto usata per potare viti e alberi da frutta.",
+        errate: [
+          "Un coltello ricurvo usato dai boscaioli solo per scortecciare i tronchi.",
+          "Un piccolo falcetto usato nei prati per tagliare l'erba tenera ai conigli."
+        ],
+        spiegazione: "La sua lama ricurva era studiata apposta per tagliare di netto i tralci della vite senza rovinare la pianta.",
+        nonni: "Chiedi a nonno come si potano le viti in primavera!"
+      },
+      {
+        id: 'panarazzo', stanza: 'botteghe', parola: 'Panaràzzo', pronuncia: 'pa-na-ràz-zo', museoId: null, imgFiles: ['panarazzo.jpg'],
+        corretta: "Una trappola per uccelli costruita a forma di paniere tenuto sollevato da un legnetto in bilico.",
+        errate: [
+          "Un cesto rovesciato con uno spago usato per proteggere le piantine dalla grandine.",
+          "Una cesta speciale con bastoncino usata per raccogliere le castagne senza pungersi."
+        ],
+        spiegazione: "Era un cesto intrecciato tenuto sollevato da un legnetto in bilico legato a uno spago, chiamato così proprio perché somigliava a un grande paniere.",
+        nonni: "Chiedi ai nonni se hanno mai sentito nominare il panaràzzo o la chiengaròla!"
+      },
+      {
+        id: 'mutiglio', stanza: 'botteghe', parola: 'Mutìglio', pronuncia: 'mu-tì-glio', museoId: 61, imgFiles: ['mutiglio.jpg'],
+        corretta: "Un piccolo imbuto usato per travasare olio, vino o liquidi senza farne cadere una goccia.",
+        errate: [
+          "Un cono di latta usato dai macellai solo per insaccare le salsicce.",
+          "Un misurino a imbuto usato in bottega per vendere il sale a peso."
+        ],
+        spiegazione: "Olio e vino erano tesori preziosi: il mutìglio di metallo o latta aiutava a riempire le bottiglie dal fiasco con precisione!",
+        nonni: "Chiedi ai nonni se dicono ancora «mutìglio» quando cercano l'imbuto!"
+      },
+      {
+        id: 'bagnarola', stanza: 'botteghe', parola: 'Bagnaròla', pronuncia: 'ba-gna-rò-la', museoId: null, imgFiles: ['bagnarola.jpg'],
+        corretta: "L'annaffiatoio usato per dare l'acqua ai fiori e alle piantine dell'orto.",
+        errate: [
+          "Un recipiente di zinco col beccuccio usato dai fabbri per raffreddare il ferro.",
+          "Un annaffiatoio speciale usato solo per spargere l'acqua sul selciato polveroso."
+        ],
+        spiegazione: "In italiano fa pensare a una vasca, ma a Pesco Sannita la bagnaròla è proprio l'annaffiatoio con il beccuccio a doccia!",
+        nonni: "Chiedi ai nonni se si ricordano la vecchia bagnaròla di zinco dell'orto!"
+      },
+      {
+        id: 'dojerote', stanza: 'botteghe', parola: 'Dojeròte', pronuncia: 'do-ie-rò-te', museoId: null, imgFiles: ['dojerote.jpg'],
+        corretta: "Un leggero carretto a due ruote con sponde di legno usato per il trasporto su strada e in campagna.",
+        errate: [
+          "Un carretto di legno spinto a mano dai muratori solo nei cantieri.",
+          "Un carro speciale costruito esclusivamente per portare le botti in cantina."
+        ],
+        spiegazione: "Il nome è chiarissimo e descrittivo: «doje ròte» significa letteralmente «due ruote»!",
+        nonni: "Chiedi ai nonni se ricordano quando per le strade di Pesco passavano ancora i dojeròte!"
+      },
+      {
+        id: 'seacchio', stanza: 'botteghe', parola: 'Seàcchio', pronuncia: 'se-àc-chio', museoId: 175, imgFiles: ['seacchio.jpg'],
+        corretta: "Il saracco, una sega a mano da falegname con impugnatura a manico per tagliare il legno.",
+        errate: [
+          "Una sega robusta usata nei boschi da due persone insieme per abbattere gli alberi.",
+          "Un seghetto dentato usato solo per tagliare i rami secchi degli ulivi."
+        ],
+        spiegazione: "A proposito di seghe, a Pesco esisteva perfino una filastrocca buffa: «Séa séa, mast’Andrea! Si me dai ’nu pocu de casu vidi la séa cume trase»!",
+        nonni: "Chiedi ai nonni se ricordano la filastrocca di «Séa séa, mast’Andrea»!"
+      },
+
+      // ---------------- STANZA 5: FESTE, GIOCHI, DOLCI E TESORI DEL MUSEO (12) ----------------
+      {
+        id: 'pizzipanaro', stanza: 'feste', parola: 'Pizzipanàro', pronuncia: 'piz-zi-pa-nà-ro', museoId: null, imgFiles: ['pizzipanaro.jpg'],
+        corretta: "Una specialità pasquale per bambini a forma di panierino, fatta con l'impasto del puccellato e cotta al forno.",
+        errate: [
+          "Un cestino di pane duro usato come centrotavola portauova a Pasqua.",
+          "Un pane dolce intrecciato che veniva offerto solo agli sposi alle nozze."
+        ],
+        spiegazione: "A Pasqua ai bambini si regalava il pizzipanàro (a forma di cestino) e alle bambine la palómma (a forma di bambolina)!",
+        nonni: "Chiedi a nonna se da piccola riceveva a Pasqua il pizzipanàro o la palómma!"
+      },
+      {
+        id: 'nnocca', stanza: 'feste', parola: 'Nnòcca', pronuncia: 'nnòc-ca', museoId: null, imgFiles: ['nnocca.jpg'],
+        corretta: "Il dolce natalizio fritto a forma di coccarda, fatto di pasta gialla all'uovo e farina e ricoperto di miele e zucchero.",
+        errate: [
+          "Un formaggio fresco intrecciato a mano e servito solo a Natale.",
+          "Una frittella salata di patate preparata per la festa di Carnevale."
+        ],
+        spiegazione: "Una striscia sottile di pasta gialla con uova e farina coi bordi dentellati, intrecciata a coccarda, fritta croccante e tuffata nel miele! In pescolano la parola «nnòcca» indica anche un bel fiocco di nastro.",
+        nonni: "Chiedi a nonna se quest'anno preparate insieme le nnòcche di Natale!"
+      },
+      {
+        id: 'andrita', stanza: 'feste', parola: 'Andrìta', pronuncia: 'an-drì-ta', museoId: null, imgFiles: ['andrita.jpg'],
+        corretta: "La nocciola abbrustolita e sgusciata, infilata in lunghe collane appese a bastoni durante le feste patronali.",
+        errate: [
+          "Una collana di semi secchi portafortuna appesa nelle stalle a primavera.",
+          "Un rosario di noccioli usato dai ragazzi nei giochi di pegno in piazza."
+        ],
+        spiegazione: "Le lunghe «filze» di andrìte croccanti erano lo snack più atteso dai bambini durante la festa di Santa Reparata e le fiere!",
+        nonni: "Chiedi ai nonni se da bambini compravano le collane di andrìte alla festa patronale!"
+      },
+      {
+        id: 'mastro', stanza: 'feste', parola: 'Mastro', pronuncia: 'mà-stro', museoId: null, imgFiles: ['mastro.jpg'],
+        corretta: "Il maestro artigiano esperto — come il mastro muratore — che sapeva costruire a regola d'arte e insegnava il mestiere ai giovani.",
+        errate: [
+          "L'apprendista più giovane incaricato solo di impastare la calce in cantiere.",
+          "Il guardiano del paese che controllava le mura e i confini delle strade."
+        ],
+        spiegazione: "A Pesco Sannita «Mastro» (o «Masto») era il titolo di rispetto per gli artigiani esperti — muratori, falegnami, fabbri e calzolai — che costruivano case, muri in pietra e attrezzi tramandando l'arte di generazione in generazione!",
+        nonni: "Chiedi ai nonni se si ricordano i soprannomi dei grandi mastri muratori e artigiani di Pesco!"
+      },
+      {
+        id: 'mazzapiuzo', stanza: 'feste', parola: 'Mazzapìuzo', pronuncia: 'maz-za-pìu-zo', museoId: null, imgFiles: ['mazzapiuzo.jpg'],
+        corretta: "La lippa, il celebre gioco di strada in cui si colpisce un legnetto appuntito con un bastone per farlo volare il più lontano possibile.",
+        errate: [
+          "Un bastone e un piolo di legno usati dai contadini per tracciare i confini.",
+          "Due pezzi di legno intagliati usati per chiudere il chiavistello delle stalle."
+        ],
+        spiegazione: "Era il baseball dei vicoli di Pesco! Bastavano due pezzi di legno sagomati e tanta mira per giocare tutto il pomeriggio.",
+        nonni: "Chiedi a nonno se sa ancora mostrarti come si fa saltare in aria il mazzapìuzo!"
+      },
+      {
+        id: 'pastureglio', stanza: 'feste', parola: 'Pasturéglio', pronuncia: 'pa-stu-ré-glio', museoId: null, imgFiles: ['pastureglio.jpg'],
+        corretta: "Una statuetta di creta che si mette nel presepe (e significa anche piccolo pastorello).",
+        errate: [
+          "Una statuetta portafortuna che i veri pastori tenevano sempre in tasca.",
+          "Una pedina di terracotta usata dai ragazzi nei giochi da tavolo d'inverno."
+        ],
+        spiegazione: "A dicembre si apriva la scatola dei pasturégli di creta e ogni bambino aveva la sua statuetta preferita da mettere vicino alla capanna!",
+        nonni: "Chiedi ai nonni qual era il loro pasturéglio preferito del presepe di famiglia!"
+      },
+      {
+        id: 'coppo', stanza: 'feste', parola: 'Cóppo', pronuncia: 'cóp-po', museoId: null, imgFiles: ['coppo.jpg'],
+        corretta: "Un cartoccio di carta arrotolata a forma di imbuto usato nelle botteghe (il più piccino si chiama cuppetéglio).",
+        errate: [
+          "Un imbuto di carta spessa usato in cantina per travasare il vino nuovo.",
+          "Un piccolo megafono di carta usato dai banditori per gli annunci in piazza."
+        ],
+        spiegazione: "Nelle botteghe di una volta non c'erano bustine di plastica: caramelle, semi, caldarroste e farina si incartavano in un bel cóppo!",
+        nonni: "Chiedi ai nonni cosa metteva il bottegaio nel loro cuppetéglio di carta!"
+      },
+      {
+        id: 'carroppulo', stanza: 'feste', parola: 'Carróppulo', pronuncia: 'car-róp-pu-lo', museoId: null, imgFiles: ['carroppulo.jpg'],
+        corretta: "Un mucchietto di sassi impilati uno sull'altro, usato in campagna come segnale o segnavia.",
+        errate: [
+          "Una gara di equilibrio a chi riusciva a impilare più pietre senza farle cadere.",
+          "Una torretta di sassi costruita dai ragazzi come bersaglio per la fionda."
+        ],
+        spiegazione: "Senza cartelli stradali nei campi, un carróppulo di pietre segnava il confine di un terreno o la direzione giusta di un sentiero!",
+        nonni: "Chiedi a nonno se gli è mai capitato di costruire un carróppulo di sassi in campagna!"
+      },
+      {
+        id: 'otaspiche', stanza: 'feste', parola: '’Otaspìche', pronuncia: 'o-ta-spì-che', museoId: null, imgFiles: ['otaspiche.jpg'],
+        corretta: "La parte superiore dei cumuli di grano, fatta con covoni messi a testa in giù come tegole per fare un tetto contro la pioggia.",
+        errate: [
+          "Una piccola capanna di covoni dove dormivano i guardiani dell'aia d'estate.",
+          "Un grande fascio di paglia preparato per essere acceso come falò a fine festa."
+        ],
+        spiegazione: "Che ingegno! Girando gli ultimi covoni al contrario (con le spighe verso il basso), l'acqua piovana scivolava via come da un vero tetto.",
+        nonni: "Chiedi ai nonni come si costruivano le grandi barche di grano sull'aia!"
+      },
+      {
+        id: 'fazzatora', stanza: 'feste', parola: 'Fazzatòra', pronuncia: 'faz-za-tò-ra', museoId: 46, imgFiles: ['fazzatora.jpg'],
+        corretta: "La madia di legno con il coperchio in cui si impastava il pane e si conservavano farina e pagnotte.",
+        errate: [
+          "Una cassapanca di legno usata in camera da letto per il corredo della sposa.",
+          "Un mobiletto basso di legno usato in cucina per riporre pentole e padelle."
+        ],
+        spiegazione: "Un mobile magico della cucina contadina: chiuso sembrava un tavolo, ma alzando il coperchio dentro si impastava il pane di tutta la settimana!",
+        nonni: "Chiedi ai nonni se la loro fazzatòra profumava sempre di farina e pane caldo!"
+      },
+      {
+        id: 'scutellaro', stanza: 'feste', parola: 'Scutellàro', pronuncia: 'scu-tel-là-ro', museoId: 5, imgFiles: ['scutellaro.jpg'],
+        corretta: "La piattaia (scaffale o rastrelliera appesa al muro) usata in cucina per tenere in ordine piatti e stoviglie.",
+        errate: [
+          "Una rastrelliera di legno usata in cantina per tenere in fila le bottiglie.",
+          "Uno scaffale appeso fuori casa per far asciugare i fichi e i peperoni."
+        ],
+        spiegazione: "Appeso alla parete della cucina, lo scutellàro metteva in bella mostra i piatti di ceramica dipinta della domenica e le scodelle di ogni giorno!",
+        nonni: "Chiedi a nonna com'era fatto lo scutellàro nella cucina dei suoi genitori!"
+      },
+      {
+        id: 'scummarella', stanza: 'feste', parola: 'Scummarèlla', pronuncia: 'scum-ma-rèl-la', museoId: 6, imgFiles: ['scummarella.jpg'],
+        corretta: "La schiumarola di ferro battuto tutta bucherellata usata per scolare i cibi o togliere la schiuma dal brodo.",
+        errate: [
+          "Una paletta forata usata nel camino per setacciare la cenere dalle braci.",
+          "Un mestolo bucherellato usato solo dai casari per raccogliere la ricotta."
+        ],
+        spiegazione: "Quella esposta al Museo di Pesco Sannita è forgiata in ferro battuto, fatta per durare generazioni intere sul fuoco del camino!",
+        nonni: "Chiedi ai nonni se in cucina la chiamano ancora «scummarèlla»!"
+      }
+    ];
+
+    /* =========================================================================
+       4. LE 6 SCHEDE MISSIONE PREMIO (Sbloccate a 10, 20, 30, 40, 50, 60)
+       ========================================================================= */
+    const MISSIONS = [
+      {
+        id: 'm1', soglia: 10, icona: 'gamepad-2', colore: '#D95D39',
+        titolo: 'Giochi di Piazza di Una Volta',
+        sottotitolo: 'Scuppettùllo, Mazzapìuzo, Strùmmulo e Zompacavallètto',
+        contenuto: `
+          <p class="mb-3">Prima dei videogiochi, i vicoli e le piazze di Pesco Sannita erano il campo da gioco più grande del mondo! Ecco 4 giochi leggendari raccontati nel libro di Mario D'Agostino:</p>
+          <div class="space-y-2.5">
+            <div class="bg-white p-3 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#D95D39]">1. Lo Scuppettùllo</div>
+              <p class="text-sm text-[#4A4440]">Si svuotava un ramo di sambuco dal suo midollo morbido per creare un tubicino e sparare con un bastoncino piccole palline di stoppa bagnata!</p>
+            </div>
+            <div class="bg-white p-3 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#D95D39]">2. Lu Mazzapìuzo (La Lippa)</div>
+              <p class="text-sm text-[#4A4440]">Un legnetto appuntito ai due lati colpito prima a terra per farlo saltare in aria e poi al volo con un bastone più lungo: vinceva chi lo mandava più lontano!</p>
+            </div>
+            <div class="bg-white p-3 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#D95D39]">3. Lu Strùmmulo e la Póce</div>
+              <p class="text-sm text-[#4A4440]">Si disegnava un cerchio a terra chiamato <em>póce</em>: se la tua trottola smetteva di girare dentro il cerchio, gli altri giocatori potevano bersagliarla con le loro trottole!</p>
+            </div>
+            <div class="bg-white p-3 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#D95D39]">4. Zompacavallètto</div>
+              <p class="text-sm text-[#4A4440]">Una sfida a squadre di salti acrobatici sulla schiena dei compagni piegati a "cavallina" — vinceva chi resisteva senza mai mettere un piede a terra!</p>
+            </div>
+          </div>`,
+        sfida: "Sfida dal vivo: esci in piazza o in giardino con un nonno o un genitore e fatti mostrare come si gioca a uno di questi 4 giochi!"
+      },
+      {
+        id: 'm2', soglia: 20, icona: 'cake-slice', colore: '#C5892A',
+        titolo: 'I Dolci dei Bambini',
+        sottotitolo: 'Pizzipanàro, Palómma e Nnòcca di Natale',
+        contenuto: `
+          <p class="mb-3">A Pesco Sannita le feste avevano forme speciali pensate proprio per far brillare gli occhi ai bambini:</p>
+          <div class="space-y-2.5">
+            <div class="bg-white p-3 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#C5892A]">🧺 Pizzipanàro (Pasqua)</div>
+              <p class="text-sm text-[#4A4440]">Preparato con l'impasto soffice del <em>puccellato</em> (farina, uova, strutto, sale e pepe) e modellato a forma di panierino prima di entrare nel forno a legna!</p>
+            </div>
+            <div class="bg-white p-3 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#C5892A]">🦋 Palómma (Pasqua)</div>
+              <p class="text-sm text-[#4A4440]">La gemella del pizzipanàro dedicata alle bambine: stessa pasta del puccellato, ma modellata con cura a forma di piccola donna o colomba.</p>
+            </div>
+            <div class="bg-white p-3 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#C5892A]">🎀 Nnòcca (Natale)</div>
+              <p class="text-sm text-[#4A4440]">Una striscia sottile di pasta gialla all'uovo e farina coi bordi dentellati, piegata a forma di coccarda, fritta finché diventa dorata e ricoperta di miele e zucchero!</p>
+            </div>
+          </div>`,
+        sfida: "Sfida Mani in Pasta: chiedi in famiglia di impastare insieme una nnòcca o un pizzipanàro e scatta una foto al tuo capolavoro!"
+      },
+      {
+        id: 'm3', soglia: 30, icona: 'laugh', colore: '#3D6B57',
+        titolo: 'Il Boccone della Creanza',
+        sottotitolo: 'La storia divertente de «lu cicatégliu de zi’ Culangelo»',
+        contenuto: `
+          <div class="bg-white p-4 rounded-2xl border-2 border-[#E8DFD1] space-y-3 text-sm text-[#3A3532]">
+            <p>Sai cos'è un <strong>cicatéglio</strong>? È la pasta fatta in casa trascinando con due o tre dita un rettangolino di sfoglia sulla spianatoia.</p>
+            <p>A Pesco Sannita si racconta ancora la storia esilarante di <strong>zi’ Colangelo</strong>: un giorno, dopo aver divorato con enorme appetito tutta la sua abbondante porzione di cicatégli, volle fare bella figura e dimostrare che il pranzo era stato talmente ricco da non riuscire a finirlo...</p>
+            <p class="bg-[#FFF7E6] border-l-4 border-[#F4B942] p-3 rounded-r-xl font-semibold text-[#231F20]">Così lasciò sul fondo del piatto <strong>un solo, minuscolo cicatégliu solitario!</strong></p>
+            <p>La scena fece ridere talmente tanto che superò perfino i confini del paese: ancora oggi, anche a Fragneto Monforte, l'ultimo boccone lasciato nel piatto per educazione si chiama <em>«’u cicatiello ’e Pesco»</em>!</p>
+          </div>`,
+        sfida: "Sfida a tavola: la prossima volta che mangi la pasta con la famiglia, racconta l'aneddoto di zi' Colangelo e scopri chi lascia «lu cicatégliu»!"
+      },
+      {
+        id: 'm4', soglia: 40, icona: 'music', colore: '#4A6FA5',
+        titolo: 'Rito del Dentino & Filastrocca del Gatto',
+        sottotitolo: 'Le formule magiche in pescolano tramandate dai nonni',
+        contenuto: `
+          <div class="space-y-3">
+            <div class="bg-white p-4 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#4A6FA5] mb-1">🦷 Quando cadeva un dentino da latte</div>
+              <p class="text-xs text-[#6E655F] mb-2">Se il bambino lanciava il dentino sul tetto doveva recitare:</p>
+              <blockquote class="bg-[#EDF2FA] p-3 rounded-xl font-display font-semibold text-[#231F20] text-base">
+                «Tittu tittu, pìgliete lu stórtu e damme lu deritto!»
+              </blockquote>
+              <p class="text-xs text-[#6E655F] mt-2"><em>(Tetto tetto, prenditi lo storto e dammi il diritto!)</em> — E se lo gettava per terra si diceva: <strong>«Terra terra, pìgliete lu stórtu e damme lu bello!»</strong></p>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border-2 border-[#E8DFD1]">
+              <div class="font-display font-bold text-[#4A6FA5] mb-1">🐱 La filastrocca delle guance</div>
+              <p class="text-xs text-[#6E655F] mb-2">Si recitava ai bimbi accarezzando loro le guance a ogni verso... fino al buffetto scherzoso finale!</p>
+              <blockquote class="bg-[#EDF2FA] p-3 rounded-xl font-display font-semibold text-[#231F20] text-base leading-relaxed">
+                Muciu mucìgliu,<br>
+                ’attu ’attìgliu,<br>
+                ’attu ’attóne:<br>
+                ’nu bèllu schiaffóne!
+              </blockquote>
+              <p class="text-xs text-[#6E655F] mt-2"><em>(Micio micino, gatto gattino, gatto gattone: un bello schiaffone!)</em></p>
+            </div>
+          </div>`,
+        sfida: "Sfida Voce dei Nonni: impara a memoria almeno una delle due filastrocche e recitala a nonno o nonna per farti dare un voto sulla pronuncia!"
+      },
+      {
+        id: 'm5', soglia: 50, icona: 'moon-star', colore: '#8E4A84',
+        titolo: 'La Leggenda Lunare di Marcòfeno',
+        sottotitolo: 'Perché sulle macchie della luna piena si vede un volto?',
+        contenuto: `
+          <div class="bg-[#231F20] text-[#FAF6EE] p-4 rounded-2xl border-2 border-[#8E4A84] space-y-3">
+            <div class="flex items-center gap-2 text-[#F4B942] font-display font-bold text-lg">
+              <i data-lucide="moon" class="w-5 h-5"></i> Chi è Marcòfeno?
+            </div>
+            <p class="text-sm leading-relaxed text-[#EFE8DB]">Le nonne di Pesco Sannita raccontavano una leggenda meravigliosa ogni volta che la luna piena illuminava il paese.</p>
+            <p class="text-sm leading-relaxed text-[#EFE8DB]">Un giorno un personaggio buffo e testardo di nome <strong>Marcòfeno</strong> decise di compiere l'impresa più assurda del mondo: prese un grosso fascio di sterpi e provò a <strong>oscurare la luce della luna</strong>!</p>
+            <p class="text-sm leading-relaxed text-[#F4B942] font-semibold">Per punizione, la luna lo sollevò da terra e lo portò lassù con tutto il suo fascio di rami... ed è per questo che ancora oggi, guardando bene le macchie lunari, sembra di vedere il suo volto!</p>
+          </div>`,
+        sfida: "Sfida Notturna: alla prossima notte di luna piena affacciati al balcone o in piazza e cerca il profilo di Marcòfeno con il suo fascio di sterpi!"
+      },
+      {
+        id: 'm6', soglia: 60, icona: 'landmark', colore: '#3D6B57',
+        titolo: 'Caccia al Tesoro Reale al Museo',
+        sottotitolo: 'I 25 oggetti del gioco da trovare dal vivo + Diploma Finale',
+        isMuseumChecklist: true,
+        contenuto: `
+          <p class="text-sm text-[#4A4440] mb-3">Hai scoperto tutti e <strong>60 i Fattappòsta</strong>! Ma l'avventura continua dal vivo: ben <strong>25 oggetti</strong> che hai appena conosciuto sono custoditi davvero al <strong>Museo della Civiltà Contadina di Pesco Sannita</strong>. Spuntali uno per uno durante la tua visita!</p>`,
+        sfida: "Visita il Museo della Civiltà Contadina con Pesclum o la tua famiglia, trova tutti i 25 reperti e stampa il tuo Diploma di Custode del Pescolano!"
+      }
+    ];
+
+    /* =========================================================================
+       5. FRASI DINAMICHE DEI CONDUTTORI (CODINO & PACCOZZELLA)
+       ========================================================================= */
+    const CODINO_PROMPTS = [
+      "Ehi! Guarda che strano fattappòsta ho scovato nella soffitta! Secondo te cos'è?",
+      "Mmhh... annuso un mistero pescolano! Tu riesci a indovinare a cosa serviva?",
+      "Questo oggetto ha più anni dei nostri bisnonni! Qual è la risposta giusta?",
+      "Orecchie dritte! Ascolta come si pronuncia in pescolano e scegli l'ipotesi vera!",
+      "Paccozzella mi ha lanciato questa sfida... mi aiuti a indovinare questo fattappòsta?"
+    ];
+
+    const CODINO_WRONG_QUIPS = [
+      "Ahah, sarebbe stato credibile! Ma non è quello... riprova, ce la fai!",
+      "Quasi! Quella l'ho inventata io per metterti alla prova! Prova un'altra opzione!",
+      "Ops, pista sbagliata! Osserva bene l'immagine e riascolta la parola!",
+      "Niente paura, qui non si perdono mai vite! Riprova, l'indizio giusto è lì!"
+    ];
+
+    const PACCOZZELLA_PRAISE = [
+      "Bravissimo! Hai centrato in pieno questo tesoro di Pesco Sannita!",
+      "Abbenedìca! Che intuito da vero Custode del Pescolano!",
+      "Perfetto! Ecco la vera storia raccontata nel libro di Mario D'Agostino:",
+      "Fantastico! Anche i nonni di Pesco sarebbero fieri di te!"
+    ];
+
+    /* =========================================================================
+       6. GESTIONE PWA (MANIFEST DINAMICO, INSTALL PROMPT, GUIDA iOS, SW)
+       ========================================================================= */
+    let deferredInstallPrompt = null;
+    const isStandalonePwa = Boolean(
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true
+    );
+    const isIosDevice = /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
+
+    function initPWA() {
+      try {
+        // Su HTTP/HTTPS genera automaticamente un manifest dinamico completo se manifest.json non è presente
+        if (location.protocol === 'https:' || location.protocol === 'http:') {
+          const baseUrl = new URL('./', location.href).href;
+          const manifestObj = {
+            name: 'Indovina il Fattappòsta! — Pesco Sannita',
+            short_name: 'Fattappòsta!',
+            description: '60 oggetti misteriosi di una volta, 25 tesori del Museo della Civiltà Contadina e 6 missioni per tutta la famiglia.',
+            lang: 'it-IT',
+            start_url: location.href,
+            scope: baseUrl,
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#FAF6EE',
+            theme_color: '#D95D39',
+            icons: [
+              { src: new URL('img/logo-biblioteca.png', baseUrl).href, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: new URL('img/logo-biblioteca.png', baseUrl).href, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+
+          fetch('manifest.json')
+            .then(res => {
+              if (!res.ok) throw new Error('manifest.json non trovato');
+            })
+            .catch(() => {
+              const link = document.getElementById('pwa-manifest-link');
+              if (link) {
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                link.href = URL.createObjectURL(blob);
+              }
+            });
+
+          // Registra sw.js se presente sul server (HTTPS o localhost)
+          if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+              // Nessun errore visibile se sw.js non è ancora stato caricato sul server
+            });
+          }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          updateInstallButtons();
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          updateInstallButtons();
+          showToast('App installata sulla schermata Home!');
+        });
+
+        window.addEventListener('offline', () => {
+          showToast('Sei offline: i tuoi progressi restano salvati!');
+        });
+        window.addEventListener('online', () => {
+          showToast('Connessione ripristinata!');
+        });
+      } catch (e) {
+        // PWA degrade silenzioso su browser datati o file://
+      }
+    }
+
+    function canShowInstallUI() {
+      if (isStandalonePwa) return false;
+      return Boolean(deferredInstallPrompt || isIosDevice || location.protocol === 'https:' || location.protocol === 'http:');
+    }
+
+    function updateInstallButtons() {
+      const headerBtn = document.getElementById('btn-header-install');
+      if (headerBtn) {
+        headerBtn.classList.toggle('hidden', !canShowInstallUI());
+      }
+      const welcomeBtn = document.getElementById('btn-welcome-install');
+      if (welcomeBtn) {
+        welcomeBtn.classList.toggle('hidden', !canShowInstallUI());
+      }
+    }
+
+    async function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            showToast('Installazione avviata!');
+          }
+          deferredInstallPrompt = null;
+          updateInstallButtons();
+          return;
+        } catch (e) {
+          // Fallback al modal guida
+        }
+      }
+      openPwaInstallGuideModal();
+    }
+
+    function openPwaInstallGuideModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-[#D95D39] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="smartphone" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-[11px] font-extrabold uppercase text-[#D95D39]">App sul Telefono</div>
+                <h3 class="font-display font-bold text-xl text-[#231F20] leading-tight">Installa Fattappòsta!</h3>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border-2 border-[#E8DFD1] flex items-center justify-center shrink-0">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <p class="text-sm text-[#4A4440] leading-relaxed">
+            Puoi aggiungere <strong>Indovina il Fattappòsta!</strong> direttamente tra le app del tuo smartphone, a schermo intero e senza passare dallo store:
+          </p>
+
+          <div class="space-y-2.5">
+            <div class="bg-white border-2 border-[#E8DFD1] rounded-2xl p-3.5">
+              <div class="font-display font-bold text-sm text-[#231F20] mb-1">📱 Su iPhone / iPad (Safari)</div>
+              <ol class="text-xs text-[#5C544E] space-y-1 list-decimal list-inside">
+                <li>Tocca il pulsante <strong>Condividi</strong> (quadrato con freccia verso l'alto) in basso.</li>
+                <li>Scorri e scegli <strong>«Aggiungi alla schermata Home»</strong>.</li>
+                <li>Tocca <strong>Aggiungi</strong> in alto a destra.</li>
+              </ol>
+            </div>
+
+            <div class="bg-white border-2 border-[#E8DFD1] rounded-2xl p-3.5">
+              <div class="font-display font-bold text-sm text-[#231F20] mb-1">🤖 Su Android (Chrome / Edge)</div>
+              <ol class="text-xs text-[#5C544E] space-y-1 list-decimal list-inside">
+                <li>Tocca il menu <strong>⋮</strong> in alto a destra nel browser.</li>
+                <li>Seleziona <strong>«Installa app»</strong> o <strong>«Aggiungi a schermata Home»</strong>.</li>
+                <li>Conferma per avere l'icona sul telefono!</li>
+              </ol>
+            </div>
+          </div>
+
+          <button onclick="closeModal()" class="btn-tactile w-full min-h-[48px] bg-[#3D6B57] text-white font-display font-bold rounded-2xl shadow-salvia">
+            Ho capito!
+          </button>
+        </div>
+      `);
+    }
+
+    function openCreditsModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase text-[#3D6B57]">Progetto Culturale</div>
+              <h3 class="font-display font-bold text-xl text-[#231F20]">Pesco Sannita</h3>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border-2 border-[#E8DFD1] flex items-center justify-center shrink-0">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="bg-white border-2 border-[#E8DFD1] rounded-3xl p-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-center text-[#7A716A] mb-3">Promosso da</div>
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div class="flex flex-col items-center text-center bg-[#FAF6EE] border border-[#E8DFD1] rounded-2xl p-3">
+                ${renderPartnerLogo('pesclum', 'w-20 h-20')}
+                <span class="mt-2 text-[11px] font-bold text-[#231F20] leading-tight">Associazione Culturale Pesclum</span>
+              </div>
+              <div class="flex flex-col items-center text-center bg-[#FAF6EE] border border-[#E8DFD1] rounded-2xl p-3">
+                ${renderPartnerLogo('biblioteca', 'w-20 h-20')}
+                <span class="mt-2 text-[11px] font-bold text-[#231F20] leading-tight">Biblioteca Comunale di Pesco Sannita</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border-2 border-[#E8DFD1] rounded-2xl p-3.5 text-xs text-[#4A4440] space-y-2 leading-relaxed">
+            <p><strong>Indovina il Fattappòsta!</strong> è un gioco educativo gratuito pensato per bambini, famiglie e scuole per riscoprire il dialetto e la memoria contadina di Pesco Sannita.</p>
+            <p>Testi e voci ispirati al volume <strong>«Pesco Sannita. Storia e Dialetto»</strong> di Mario D’Agostino e ai reperti del <strong>Museo della Civiltà Contadina</strong>.</p>
+          </div>
+
+          ${canShowInstallUI() ? `
+            <button onclick="closeModal(); handleInstallClick();" class="btn-tactile w-full min-h-[48px] bg-[#D95D39] text-white font-display font-bold text-sm rounded-2xl shadow-cta flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Installa App sul Telefono (PWA)</span>
+            </button>
+          ` : ''}
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       7. STATO GLOBALE & PERSISTENZA LOCALSTORAGE
+       ========================================================================= */
+    const STORAGE_KEY = 'fattapposta_pesco_v1';
+    const DEFAULT_STATE = {
+      discovered: [],
+      bestStreak: 0,
+      childName: '',
+      audioEnabled: true,
+      museumChecked: [],
+      celebratedMissions: []
+    };
+
+    let state = loadState();
+    let currentView = 'welcome';
+    let activeTab = 'stanze';
+    let soffittaFilter = 'all';
+    let soffittaSearch = '';
+
+    let gameSession = {
+      mode: 'room',
+      roomId: null,
+      queue: [],
+      index: 0,
+      streak: 0,
+      phase: 'question',
+      currentOptions: [],
+      wrongIndices: [],
+      codinoText: '',
+      paccozzellaText: '',
+      wasNewDiscovery: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        let discovered = Array.isArray(parsed.discovered) ? parsed.discovered : [];
+        discovered = [...new Set(discovered.map(id => (id === 'preulone' || id === 'preula') ? 'preola' : id))];
+        return {
+          discovered,
+          bestStreak: Number(parsed.bestStreak) || 0,
+          childName: typeof parsed.childName === 'string' ? parsed.childName : '',
+          audioEnabled: parsed.audioEnabled !== false,
+          museumChecked: Array.isArray(parsed.museumChecked) ? parsed.museumChecked : [],
+          celebratedMissions: Array.isArray(parsed.celebratedMissions) ? parsed.celebratedMissions : []
+        };
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignora errori storage in modalità privata restrittiva
+      }
+      updateHeaderCounters();
+    }
+
+    function getMuseoUrl(museoId) {
+      if (!museoId || !window.MUSEO_IMG_MAP) return null;
+      return window.MUSEO_IMG_MAP[museoId] || window.MUSEO_IMG_MAP[String(museoId)] || null;
+    }
+
+    function getRoomById(id) {
+      return ROOMS.find(r => r.id === id) || ROOMS[0];
+    }
+
+    function getCardById(id) {
+      return CARDS.find(c => c.id === id);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =========================================================================
+       8. SISTEMA AUDIO (MP3 + WEB SPEECH API FALLBACK + WEB AUDIO SFX)
+       ========================================================================= */
+    let audioCtx = null;
+    let currentHtmlAudio = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!state.audioEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'correct') {
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.08 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.3);
+          });
+        } else if (type === 'wrong') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.22);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.1;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.exponentialRampToValueAtTime(0.18, t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.52);
+          });
+        }
+      } catch (e) {
+        // Ignora silenziosamente se il browser blocca Web Audio
+      }
+    }
+
+    function speakCardWord(cardId, btnEl) {
+      const card = getCardById(cardId);
+      if (!card) return;
+
+      if (currentHtmlAudio) {
+        currentHtmlAudio.pause();
+        currentHtmlAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      if (btnEl) btnEl.classList.add('speaking-pulse');
+      const clearPulse = () => { if (btnEl) btnEl.classList.remove('speaking-pulse'); };
+
+      const audio = new Audio(`audio/${card.id}.mp3`);
+      currentHtmlAudio = audio;
+
+      let fallbackTriggered = false;
+      const runSpeechFallback = () => {
+        if (fallbackTriggered) return;
+        fallbackTriggered = true;
+        if ('speechSynthesis' in window) {
+          try {
+            const cleanText = card.parola.replace(/’/g, '').split('(')[0].trim();
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = 'it-IT';
+            utter.rate = 0.88;
+            utter.pitch = 1.02;
+            utter.onend = clearPulse;
+            utter.onerror = clearPulse;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            clearPulse();
+            showToast(`Si legge: ${card.pronuncia}`);
+          }
+        } else {
+          clearPulse();
+          showToast(`Si legge: ${card.pronuncia}`);
+        }
+      };
+
+      audio.onended = clearPulse;
+      audio.onerror = runSpeechFallback;
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(runSpeechFallback);
+      }
+    }
+
+    function toggleAudio() {
+      state.audioEnabled = !state.audioEnabled;
+      saveState();
+      updateAudioIcon();
+      showToast(state.audioEnabled ? 'Audio attivato' : 'Effetti sonori disattivati');
+    }
+
+    function updateAudioIcon() {
+      const icon = document.getElementById('icon-audio');
+      if (!icon) return;
+      icon.setAttribute('data-lucide', state.audioEnabled ? 'volume-2' : 'volume-x');
+      icon.className = state.audioEnabled ? 'w-4 h-4 text-[#3D6B57]' : 'w-4 h-4 text-[#9E958E]';
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       9. EFFETTI VISIVI (CORIANDOLI, TOAST, ICONE, LIGHTBOX)
+       ========================================================================= */
+    function launchConfetti(count = 36) {
+      const colors = ['#D95D39', '#F4B942', '#3D6B57', '#4A6FA5', '#8E4A84'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+        el.style.animationDelay = (Math.random() * 0.35) + 's';
+        el.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3800);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-msg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {
+        // Ignora errori icone offline
+      }
+    }
+
+    function openLightbox(src, caption) {
+      const overlay = document.getElementById('lightbox-overlay');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = src;
+      img.alt = caption;
+      cap.textContent = caption;
+      overlay.classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-overlay').classList.add('hidden');
+    }
+
+    function openModal(htmlContent) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = htmlContent;
+      overlay.classList.remove('hidden');
+      box.scrollTop = 0;
+      refreshIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       10. COMPONENTE IMMAGINE OGGETTO CON FALLBACK MULTIPLO E ZERO BUTTON ANNIDATI
+       ========================================================================= */
+    function getImageCandidates(card) {
+      const candidates = [];
+      const museoUrl = getMuseoUrl(card.museoId);
+      if (museoUrl) candidates.push({ src: museoUrl, isMuseo: true });
+
+      const customFiles = Array.isArray(card.imgFiles) ? card.imgFiles : [];
+      customFiles.forEach(file => {
+        const path = file.startsWith('img/') ? file : `img/${file}`;
+        if (!candidates.some(c => c.src === path)) {
+          candidates.push({ src: path, isMuseo: false });
+        }
+      });
+
+      [`img/${card.id}.jpg`, `img/${card.id}.png`].forEach(path => {
+        if (!candidates.some(c => c.src === path)) {
+          candidates.push({ src: path, isMuseo: false });
+        }
+      });
+
+      return candidates;
+    }
+
+    function renderObjectVisual(card, heightClass = 'h-52', allowZoom = true, compact = false) {
+      const room = getRoomById(card.stanza);
+      const candidates = getImageCandidates(card);
+      const first = candidates[0];
+      const uniqueId = `obj-vis-${card.id}-${Math.random().toString(36).slice(2, 7)}`;
+      const encodedCandidates = encodeURIComponent(JSON.stringify(candidates));
+      const safeWord = card.parola.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+      const museumBadge = card.museoId
+        ? (compact
+            ? `<div class="absolute top-1.5 left-1.5 z-10 inline-flex items-center gap-1 bg-[#3D6B57]/95 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap">
+                 <i data-lucide="landmark" class="w-2.5 h-2.5 shrink-0"></i>
+                 <span>#${card.museoId}</span>
+               </div>`
+            : `<div class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 bg-[#3D6B57] text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md border border-white/30">
+                 <i data-lucide="landmark" class="w-3.5 h-3.5 shrink-0"></i>
+                 <span>Dal vivo al Museo • Scheda #${card.museoId}</span>
+               </div>`)
+        : '';
+
+      const fitClass = first.isMuseo ? 'object-cover' : 'object-contain';
+
+      const zoomButtonHtml = allowZoom
+        ? `<button type="button" data-zoom-btn class="hidden absolute bottom-2.5 right-2.5 z-10 w-10 h-10 rounded-full bg-[#231F20]/75 text-white flex items-center justify-center backdrop-blur-sm shadow-md active:scale-95 transition" aria-label="Ingrandisci immagine">
+             <i data-lucide="zoom-in" class="w-5 h-5"></i>
+           </button>`
+        : '';
+
+      return `
+        <div id="${uniqueId}" class="relative w-full ${heightClass} rounded-2xl overflow-hidden bg-[#FAF6EE] border-2 border-[#E8DFD1] select-none">
+          ${museumBadge}
+
+          <img
+            src="${first.src}"
+            alt="${card.parola}"
+            data-candidates="${encodedCandidates}"
+            data-cand-idx="0"
+            class="w-full h-full ${fitClass} transition-opacity duration-300 ${allowZoom ? 'cursor-zoom-in' : ''}"
+            onload="handleObjImgLoad(this, '${uniqueId}', ${allowZoom}, '${safeWord}', ${card.museoId || 'null'})"
+            onerror="handleObjImgError(this, '${uniqueId}')"
+          />
+
+          ${zoomButtonHtml}
+
+          <div data-fallback class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-3 pattern-dots" style="background: linear-gradient(135deg, ${room.colore}EE 0%, ${room.colore}B8 100%);">
+            <div class="${compact ? 'w-11 h-11 rounded-2xl mb-1.5' : 'w-16 h-16 rounded-3xl mb-2.5'} bg-white/20 backdrop-blur-xs border-2 border-white/40 flex items-center justify-center text-white shadow-inner">
+              <i data-lucide="${room.icona}" class="${compact ? 'w-5 h-5' : 'w-9 h-9'}"></i>
+            </div>
+            ${compact
+              ? ''
+              : `<div class="inline-flex items-center gap-1.5 bg-white/95 text-[#231F20] text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                   <i data-lucide="help-circle" class="w-3.5 h-3.5" style="color:${room.colore}"></i>
+                   <span>Oggetto misterioso della soffitta</span>
+                 </div>`
+            }
+          </div>
+        </div>`;
+    }
+
+    window.handleObjImgLoad = function(imgEl, containerId, allowZoom, parola, museoId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (allowZoom) {
+        const zoomBtn = container.querySelector('[data-zoom-btn]');
+        const caption = museoId ? `${parola} — Museo della Civiltà Contadina (Scheda #${museoId})` : parola;
+        const open = () => openLightbox(imgEl.src, caption);
+        if (zoomBtn) {
+          zoomBtn.classList.remove('hidden');
+          zoomBtn.onclick = (e) => { e.stopPropagation(); open(); };
+        }
+        imgEl.onclick = open;
+      }
+      refreshIcons();
+    };
+
+    window.handleObjImgError = function(imgEl, containerId) {
+      let candidates = [];
+      try {
+        candidates = JSON.parse(decodeURIComponent(imgEl.getAttribute('data-candidates') || '[]'));
+      } catch (e) {
+        candidates = [];
+      }
+      const nextIdx = Number(imgEl.getAttribute('data-cand-idx') || 0) + 1;
+
+      if (nextIdx < candidates.length) {
+        const nextCand = candidates[nextIdx];
+        imgEl.setAttribute('data-cand-idx', String(nextIdx));
+        imgEl.classList.toggle('object-cover', Boolean(nextCand.isMuseo));
+        imgEl.classList.toggle('object-contain', !nextCand.isMuseo);
+        imgEl.src = nextCand.src;
+        return;
+      }
+
+      imgEl.classList.add('hidden');
+      const container = document.getElementById(containerId);
+      if (container) {
+        const fb = container.querySelector('[data-fallback]');
+        if (fb) fb.classList.remove('hidden');
+        refreshIcons();
+      }
+    };
+
+    /* =========================================================================
+       11. NAVIGAZIONE E AGGIORNAMENTO CHROME UI
+       ========================================================================= */
+    function updateHeaderCounters() {
+      const prog = document.getElementById('header-progress');
+      if (prog) prog.textContent = `${state.discovered.length}/60`;
+
+      const unlockedCount = MISSIONS.filter(m => state.discovered.length >= m.soglia).length;
+      const dot = document.getElementById('mission-dot');
+      if (dot) {
+        if (unlockedCount > 0 && state.celebratedMissions.length < unlockedCount) {
+          dot.classList.remove('hidden');
+        } else {
+          dot.classList.add('hidden');
+        }
+      }
+    }
+
+    function setChromeVisibility(visible) {
+      document.getElementById('app-header').classList.toggle('hidden', !visible);
+      document.getElementById('bottom-nav').classList.toggle('hidden', !visible);
+    }
+
+    function highlightNavTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = `nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl transition ${
+          isActive
+            ? 'text-[#D95D39] bg-[#FDF0EB]'
+            : 'text-[#7A716A] hover:text-[#231F20]'
+        }`;
+      });
+    }
+
+    function showWelcome() {
+      currentView = 'welcome';
+      setChromeVisibility(false);
+      renderWelcome();
+      document.getElementById('app-main').scrollTop = 0;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      currentView = tab;
+      setChromeVisibility(true);
+      highlightNavTab(tab);
+      updateHeaderCounters();
+      updateAudioIcon();
+      updateInstallButtons();
+
+      if (tab === 'stanze') renderStanze();
+      else if (tab === 'sfida') renderSfidaHome();
+      else if (tab === 'soffitta') renderSoffitta();
+      else if (tab === 'missioni') renderMissioni();
+
+      document.getElementById('app-main').scrollTop = 0;
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       12. SCHERMATA DI BENVENUTO CON LOGHI UFFICIALI & PULSANTE PWA
+       ========================================================================= */
+    function renderWelcome() {
+      const discoveredCount = state.discovered.length;
+      const ctaLabel = discoveredCount > 0 ? 'Continua l’Avventura' : 'Inizia l’Avventura';
+      const main = document.getElementById('app-main');
+
+      main.innerHTML = `
+        <div class="min-h-[calc(100dvh-40px)] flex flex-col justify-between pb-6 pt-1 animate-pop">
+          <!-- Barra superiore con pillola ente e audio -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <button onclick="openCreditsModal()" class="inline-flex items-center gap-1.5 bg-white border-2 border-[#E8DFD1] rounded-full px-3 py-1 text-[11px] font-bold text-[#3D6B57] shadow-sm active:scale-95 transition">
+              <i data-lucide="book-heart" class="w-3.5 h-3.5 text-[#D95D39]"></i>
+              <span>Pesclum × Biblioteca Comunale</span>
+            </button>
+            <button onclick="toggleAudio()" class="w-9 h-9 rounded-full bg-white border-2 border-[#E8DFD1] flex items-center justify-center shadow-sm active:scale-95 transition" aria-label="Audio">
+              <i data-lucide="${state.audioEnabled ? 'volume-2' : 'volume-x'}" class="w-4 h-4 ${state.audioEnabled ? 'text-[#3D6B57]' : 'text-[#9E958E]'}"></i>
+            </button>
+          </div>
+
+          <!-- Hero Centrale -->
+          <div class="text-center my-auto py-1">
+            <div class="flex items-end justify-center gap-3 mb-4">
+              <div class="flex flex-col items-center animate-float" style="animation-delay:0s">
+                ${renderMascotAvatar('codino', 'w-20 h-20 sm:w-24 sm:h-24')}
+                <span class="mt-1.5 text-xs font-display font-bold bg-[#FFF2DC] text-[#B34424] px-2.5 py-0.5 rounded-full border border-[#E8DFD1]">Codino</span>
+              </div>
+
+              <div class="w-10 h-10 rounded-2xl bg-[#F4B942] text-[#231F20] font-display font-bold text-xl flex items-center justify-center shadow-ocra -translate-y-7 rotate-6">
+                ?
+              </div>
+
+              <div class="flex flex-col items-center animate-float" style="animation-delay:0.6s">
+                ${renderMascotAvatar('paccozzella', 'w-20 h-20 sm:w-24 sm:h-24')}
+                <span class="mt-1.5 text-xs font-display font-bold bg-[#E9F3EE] text-[#3D6B57] px-2.5 py-0.5 rounded-full border border-[#E8DFD1]">Paccozzella</span>
+              </div>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl leading-[1.08] text-[#231F20] tracking-tight mb-2.5">
+              Indovina il <span class="text-[#D95D39]">Fattappòsta!</span>
+            </h1>
+
+            <p class="text-[14.5px] text-[#5C544E] font-medium leading-relaxed px-2 mb-4">
+              60 oggetti misteriosi di una volta, 25 tesori reali del Museo e 6 missioni da fare in famiglia.
+            </p>
+
+            ${discoveredCount > 0 ? `
+              <div class="inline-flex items-center gap-2 bg-white border-2 border-[#E8DFD1] rounded-2xl px-4 py-2 mb-4 shadow-board-sm">
+                <i data-lucide="star" class="w-4 h-4 text-[#F4B942] fill-[#F4B942]"></i>
+                <span class="text-sm font-bold text-[#231F20]">Hai già scoperto <span class="text-[#D95D39]">${discoveredCount}/60</span> oggetti!</span>
+              </div>
+            ` : `
+              <div class="grid grid-cols-3 gap-2 mb-5">
+                <div class="bg-white border-2 border-[#E8DFD1] rounded-2xl p-2.5 shadow-board-sm">
+                  <div class="font-display font-bold text-xl text-[#D95D39]">60</div>
+                  <div class="text-[11px] font-semibold text-[#6E655F]">Fattappòsta</div>
+                </div>
+                <div class="bg-white border-2 border-[#E8DFD1] rounded-2xl p-2.5 shadow-board-sm">
+                  <div class="font-display font-bold text-xl text-[#3D6B57]">25</div>
+                  <div class="text-[11px] font-semibold text-[#6E655F]">Al Museo</div>
+                </div>
+                <div class="bg-white border-2 border-[#E8DFD1] rounded-2xl p-2.5 shadow-board-sm">
+                  <div class="font-display font-bold text-xl text-[#C5892A]">6</div>
+                  <div class="text-[11px] font-semibold text-[#6E655F]">Missioni</div>
+                </div>
+              </div>
+            `}
+
+            <div class="space-y-2.5 mt-1">
+              <button onclick="switchTab('stanze')" class="btn-tactile w-full min-h-[54px] bg-[#D95D39] text-white font-display font-bold text-lg rounded-2xl shadow-cta flex items-center justify-center gap-2">
+                <span>${ctaLabel}</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </button>
+
+              <button onclick="switchTab('soffitta')" class="btn-tactile w-full min-h-[50px] bg-white text-[#231F20] font-display font-semibold text-base rounded-2xl border-2 border-[#E8DFD1] shadow-board-sm flex items-center justify-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 text-[#3D6B57]"></i>
+                <span>Apri la Soffitta</span>
+              </button>
+
+              <button id="btn-welcome-install" onclick="handleInstallClick()" class="${canShowInstallUI() ? '' : 'hidden'} btn-tactile w-full min-h-[44px] bg-[#ECF4F0] text-[#3D6B57] font-display font-bold text-sm rounded-2xl border-2 border-[#3D6B57]/25 flex items-center justify-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Installa App sul Telefono</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Loghi ufficiali Associazione Culturale Pesclum & Biblioteca Comunale -->
+          <div class="pt-4 mt-4 border-t-2 border-[#E8DFD1] space-y-2.5">
+            <div class="bg-white border-2 border-[#E8DFD1] rounded-2xl px-3 py-2.5 shadow-board-sm">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-center text-[#7A716A] mb-2">
+                A cura di
+              </div>
+              <div class="flex items-center justify-around gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${renderPartnerLogo('pesclum', 'w-12 h-12')}
+                  <div class="text-left leading-tight">
+                    <div class="font-display font-bold text-xs text-[#231F20]">Pesclum</div>
+                    <div class="text-[10px] font-semibold text-[#6E655F]">Ass. Culturale</div>
+                  </div>
+                </div>
+                <div class="w-px h-10 bg-[#E8DFD1] shrink-0"></div>
+                <div class="flex items-center gap-2 min-w-0">
+                  ${renderPartnerLogo('biblioteca', 'w-12 h-12')}
+                  <div class="text-left leading-tight">
+                    <div class="font-display font-bold text-xs text-[#231F20]">Biblioteca</div>
+                    <div class="text-[10px] font-semibold text-[#6E655F]">Pesco Sannita</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center space-y-1">
+              <p class="text-[11px] text-[#7A716A] leading-snug">
+                Ispirato a <strong>«Pesco Sannita. Storia e Dialetto»</strong> di Mario D’Agostino<br>
+                e al <strong>Museo della Civiltà Contadina</strong> • 100% gratuito.
+              </p>
+              ${discoveredCount > 0 ? `
+                <button onclick="openResetConfirm()" class="text-[11px] font-bold text-[#9E958E] underline underline-offset-2 hover:text-[#D95D39]">
+                  Azzera i progressi su questo telefono
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>`;
+
+      updateInstallButtons();
+      refreshIcons();
+    }
+
+    function openResetConfirm() {
+      openModal(`
+        <div class="text-center space-y-4">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-[#FDF0EB] text-[#D95D39] flex items-center justify-center">
+            <i data-lucide="rotate-ccw" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-[#231F20]">Ricominciare da capo?</h3>
+          <p class="text-sm text-[#5C544E]">
+            Cancellerai gli oggetti scoperti (${state.discovered.length}/60), il record della Sfida Senza Fine e le spunte della Caccia al Museo su questo dispositivo.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <button onclick="closeModal()" class="btn-tactile min-h-[48px] bg-white border-2 border-[#E8DFD1] rounded-2xl font-bold text-[#231F20] shadow-board-sm">
+              Annulla
+            </button>
+            <button onclick="confirmResetState()" class="btn-tactile min-h-[48px] bg-[#D95D39] text-white rounded-2xl font-bold shadow-cta">
+              Sì, azzera
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmResetState() {
+      state = { ...DEFAULT_STATE };
+      saveState();
+      closeModal();
+      showToast('Progressi azzerati! Si riparte!');
+      showWelcome();
+    }
+
+    /* =========================================================================
+       13. TAB 1: STANZE (MAPPA DELLE 5 STANZE)
+       ========================================================================= */
+    function renderStanze() {
+      const totalDiscovered = state.discovered.length;
+      const pctTotal = Math.round((totalDiscovered / 60) * 100);
+      const nextMission = MISSIONS.find(m => totalDiscovered < m.soglia);
+
+      const roomsHtml = ROOMS.map((room, idx) => {
+        const roomCards = CARDS.filter(c => c.stanza === room.id);
+        const foundCount = roomCards.filter(c => state.discovered.includes(c.id)).length;
+        const museumCount = roomCards.filter(c => c.museoId !== null).length;
+        const pct = Math.round((foundCount / roomCards.length) * 100);
+        const isDone = foundCount === roomCards.length;
+
+        return `
+          <button onclick="startRoomGame('${room.id}')" class="btn-tactile w-full text-left bg-white border-2 border-[#E8DFD1] rounded-3xl p-4 shadow-board flex flex-col gap-3 active:scale-[0.99]">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 p-3 rounded-2xl shrink-0 flex items-center justify-center text-white shadow-sm" style="background-color:${room.colore}">
+                <i data-lucide="${room.icona}" class="w-6 h-6"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:${room.colore}">Stanza ${idx + 1}</span>
+                  ${isDone
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold bg-[#E9F3EE] text-[#3D6B57] px-2 py-0.5 rounded-full"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Completa</span>`
+                    : `<span class="text-xs font-display font-bold text-[#231F20]">${foundCount}/${roomCards.length}</span>`
+                  }
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#231F20] leading-snug">${room.nome}</h3>
+                <p class="text-xs text-[#6E655F] mt-0.5">${room.sottotitolo}</p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="w-full h-2.5 bg-[#F2EBE0] rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background-color:${room.colore}"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-semibold text-[#7A716A]">
+                <span class="inline-flex items-center gap-1 text-[#3D6B57]">
+                  <i data-lucide="landmark" class="w-3 h-3"></i> ${museumCount} tesori al Museo
+                </span>
+                <span class="font-bold" style="color:${room.colore}">
+                  ${isDone ? 'Rigioca stanza →' : (foundCount > 0 ? 'Continua →' : 'Esplora →')}
+                </span>
+              </div>
+            </div>
+          </button>`;
+      }).join('');
+
+      document.getElementById('app-main').innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="bg-white border-2 border-[#E8DFD1] rounded-3xl p-4 shadow-board">
+            <div class="flex items-center gap-3 mb-3">
+              ${renderMascotAvatar('codino', 'w-14 h-14')}
+              <div class="flex-1">
+                <div class="font-display font-bold text-base text-[#231F20]">Ciao esploratore!</div>
+                <p class="text-xs text-[#5C544E] leading-snug">
+                  ${nextMission
+                    ? `Scegli una stanza: ti mancano <strong>${nextMission.soglia - totalDiscovered} oggetti</strong> per sbloccare la prossima Missione!`
+                    : `Incredibile! Hai scoperto tutti e 60 i Fattappòsta e sbloccato il Diploma Finale!`
+                  }
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-bold mb-1">
+              <span class="text-[#6E655F]">Avanzamento totale</span>
+              <span class="font-display text-[#D95D39]">${totalDiscovered} / 60 (${pctTotal}%)</span>
+            </div>
+            <div class="w-full h-3 bg-[#F2EBE0] rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#D95D39] to-[#F4B942] rounded-full transition-all duration-500" style="width:${pctTotal}%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${roomsHtml}
+          </div>
+        </div>`;
+    }
+
+    /* =========================================================================
+       14. TAB 2: SFIDA SENZA FINE
+       ========================================================================= */
+    function renderSfidaHome() {
+      document.getElementById('app-main').innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="bg-white border-2 border-[#E8DFD1] rounded-3xl p-5 shadow-board text-center">
+            <div class="flex items-center justify-center gap-3 mb-4">
+              ${renderMascotAvatar('codino', 'w-16 h-16')}
+              <div class="w-12 h-12 rounded-2xl bg-[#FFF7E6] border-2 border-[#F4B942] text-[#D95D39] flex items-center justify-center">
+                <i data-lucide="flame" class="w-7 h-7 fill-[#F4B942]"></i>
+              </div>
+              ${renderMascotAvatar('paccozzella', 'w-16 h-16')}
+            </div>
+
+            <h2 class="font-display font-bold text-2xl text-[#231F20] mb-1">Sfida Senza Fine</h2>
+            <p class="text-sm text-[#5C544E] mb-5">
+              Oggetti estratti a sorpresa da tutte e <strong>5 le Stanze</strong>! Quanti Fattappòsta riesci a indovinare di fila al primo tentativo?
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="bg-[#FFF7E6] border-2 border-[#F4B942]/60 rounded-2xl p-3">
+                <div class="text-[11px] font-bold uppercase tracking-wide text-[#9A6E12]">Tuo Record</div>
+                <div class="font-display font-bold text-3xl text-[#231F20] mt-0.5">${state.bestStreak} 🔥</div>
+              </div>
+              <div class="bg-[#ECF4F0] border-2 border-[#3D6B57]/30 rounded-2xl p-3">
+                <div class="text-[11px] font-bold uppercase tracking-wide text-[#3D6B57]">Scoperti</div>
+                <div class="font-display font-bold text-3xl text-[#231F20] mt-0.5">${state.discovered.length}/60</div>
+              </div>
+            </div>
+
+            <button onclick="startEndlessGame()" class="btn-tactile w-full min-h-[56px] bg-[#D95D39] text-white font-display font-bold text-lg rounded-2xl shadow-cta flex items-center justify-center gap-2">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+              <span>Parti con la Sfida!</span>
+            </button>
+          </div>
+
+          <div class="bg-[#FFF7E6] border-2 border-[#F4B942]/60 rounded-3xl p-4 flex items-start gap-3">
+            <i data-lucide="users" class="w-6 h-6 text-[#C5892A] shrink-0 mt-0.5"></i>
+            <div class="text-xs text-[#5C4924] leading-relaxed">
+              <strong>Consiglio per giocare in famiglia:</strong> passatevi lo smartphone a turno tra bambini, genitori e nonni! Ogni risposta giusta al primo colpo aumenta la serie consecutiva e sblocca comunque i nuovi oggetti nella Soffitta.
+            </div>
+          </div>
+        </div>`;
+    }
+
+    /* =========================================================================
+       15. MOTORE DI GIOCO (STANZA + SFIDA SENZA FINE)
+       ========================================================================= */
+    function startRoomGame(roomId) {
+      const allRoomCards = CARDS.filter(c => c.stanza === roomId);
+      const undiscovered = allRoomCards.filter(c => !state.discovered.includes(c.id));
+      const queue = undiscovered.length > 0 ? shuffleArray(undiscovered) : shuffleArray(allRoomCards);
+
+      gameSession = {
+        mode: 'room',
+        roomId,
+        queue,
+        index: 0,
+        streak: 0,
+        phase: 'question',
+        currentOptions: [],
+        wrongIndices: [],
+        codinoText: '',
+        paccozzellaText: '',
+        wasNewDiscovery: false
+      };
+
+      currentView = 'play';
+      setChromeVisibility(true);
+      prepareCurrentCard();
+      renderGameView();
+    }
+
+    function startEndlessGame() {
+      gameSession = {
+        mode: 'endless',
+        roomId: null,
+        queue: shuffleArray(CARDS),
+        index: 0,
+        streak: 0,
+        phase: 'question',
+        currentOptions: [],
+        wrongIndices: [],
+        codinoText: '',
+        paccozzellaText: '',
+        wasNewDiscovery: false
+      };
+
+      currentView = 'play';
+      setChromeVisibility(true);
+      prepareCurrentCard();
+      renderGameView();
+    }
+
+    function prepareCurrentCard() {
+      const card = gameSession.queue[gameSession.index];
+      if (!card) return;
+      gameSession.phase = 'question';
+      gameSession.wrongIndices = [];
+      gameSession.wasNewDiscovery = false;
+      gameSession.codinoText = CODINO_PROMPTS[Math.floor(Math.random() * CODINO_PROMPTS.length)];
+      gameSession.paccozzellaText = PACCOZZELLA_PRAISE[Math.floor(Math.random() * PACCOZZELLA_PRAISE.length)];
+
+      const rawOpts = [
+        { testo: card.corretta, corretta: true },
+        { testo: card.errate[0], corretta: false },
+        { testo: card.errate[1], corretta: false }
+      ];
+      gameSession.currentOptions = shuffleArray(rawOpts);
+    }
+
+    function renderGameView() {
+      const card = gameSession.queue[gameSession.index];
+      if (!card) {
+        renderSessionComplete();
+        return;
+      }
+
+      const room = getRoomById(card.stanza);
+      const letters = ['A', 'B', 'C'];
+      const isEndless = gameSession.mode === 'endless';
+      const totalInQueue = gameSession.queue.length;
+      const main = document.getElementById('app-main');
+
+      const topBarHtml = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button onclick="switchTab('${isEndless ? 'sfida' : 'stanze'}')" class="inline-flex items-center gap-1 text-xs font-bold text-[#6E655F] bg-white border-2 border-[#E8DFD1] px-3 py-1.5 rounded-full active:scale-95">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Esci</span>
+          </button>
+
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full text-white" style="background-color:${room.colore}">
+            <i data-lucide="${room.icona}" class="w-3.5 h-3.5"></i>
+            <span class="truncate max-w-[140px]">${room.nome}</span>
+          </span>
+
+          ${isEndless
+            ? `<span class="inline-flex items-center gap-1 text-xs font-display font-bold bg-[#FFF7E6] border-2 border-[#F4B942] text-[#231F20] px-2.5 py-1 rounded-full">🔥 ${gameSession.streak}</span>`
+            : `<span class="text-xs font-display font-bold bg-white border-2 border-[#E8DFD1] text-[#231F20] px-2.5 py-1 rounded-full">${gameSession.index + 1}/${totalInQueue}</span>`
+          }
+        </div>`;
+
+      if (gameSession.phase === 'question') {
+        const optionsHtml = gameSession.currentOptions.map((opt, idx) => {
+          const isWrongPicked = gameSession.wrongIndices.includes(idx);
+          return `
+            <button
+              id="opt-btn-${idx}"
+              onclick="selectOption(${idx})"
+              ${isWrongPicked ? 'disabled' : ''}
+              class="btn-tactile w-full min-h-[60px] text-left p-3.5 rounded-2xl border-2 flex items-start gap-3 transition ${
+                isWrongPicked
+                  ? 'bg-[#FDF0EB]/60 border-[#D95D39]/40 text-[#9E8B84] line-through opacity-65'
+                  : 'bg-white border-[#E8DFD1] text-[#231F20] shadow-board-sm hover:border-[#D95D39]'
+              }"
+            >
+              <span class="w-7 h-7 rounded-xl shrink-0 font-display font-bold text-sm flex items-center justify-center mt-0.5 ${
+                isWrongPicked ? 'bg-[#D95D39]/20 text-[#D95D39]' : 'bg-[#FAF6EE] border border-[#E8DFD1] text-[#D95D39]'
+              }">
+                ${isWrongPicked ? '✕' : letters[idx]}
+              </span>
+              <span class="text-[14px] font-semibold leading-snug">${opt.testo}</span>
+            </button>`;
+        }).join('');
+
+        main.innerHTML = `
+          <div class="space-y-3 animate-pop pb-2">
+            ${topBarHtml}
+
+            <div class="flex items-center gap-2.5">
+              ${renderMascotAvatar('codino', 'w-12 h-12')}
+              <div id="codino-bubble" class="flex-1 bg-white border-2 border-[#E8DFD1] rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs font-semibold text-[#3A3532] shadow-sm leading-snug">
+                <span class="text-[#D95D39] font-display font-bold">Codino:</span> ${gameSession.codinoText}
+              </div>
+            </div>
+
+            <div class="bg-white border-2 border-[#E8DFD1] rounded-3xl p-3.5 shadow-board space-y-3">
+              ${renderObjectVisual(card, 'h-52', true, false)}
+
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <div class="min-w-0">
+                  <h2 class="font-display font-bold text-2xl text-[#231F20] leading-tight break-words">${card.parola}</h2>
+                  <div class="text-xs font-semibold text-[#7A716A] mt-0.5">si legge: <span class="text-[#3D6B57] font-bold">${card.pronuncia}</span></div>
+                </div>
+                <button onclick="speakCardWord('${card.id}', this)" class="btn-tactile shrink-0 inline-flex items-center gap-1.5 bg-[#FDF0EB] border-2 border-[#D95D39]/30 text-[#D95D39] font-bold text-xs px-3.5 py-2.5 rounded-2xl shadow-sm">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  <span>Ascolta</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              ${optionsHtml}
+            </div>
+
+            <div class="pt-1 flex justify-center">
+              <button onclick="skipCurrentCard()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#7A716A] px-4 py-2 rounded-full hover:bg-white/70 active:scale-95">
+                <span>Salta per ora</span>
+                <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>`;
+      } else {
+        main.innerHTML = `
+          <div class="space-y-3.5 animate-pop pb-2">
+            ${topBarHtml}
+
+            <div class="bg-[#3D6B57] text-white rounded-3xl p-4 shadow-salvia">
+              <div class="flex items-center justify-between mb-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i> Indovinato!
+                </span>
+                ${gameSession.wasNewDiscovery
+                  ? `<span class="inline-flex items-center gap-1 text-xs font-bold bg-[#F4B942] text-[#231F20] px-2.5 py-1 rounded-full">+1 in Soffitta!</span>`
+                  : `<span class="text-xs font-semibold text-white/85">Già in Soffitta</span>`
+                }
+              </div>
+              <h2 class="font-display font-bold text-2xl leading-tight">${card.parola}</h2>
+              <p class="text-sm text-white/95 font-medium mt-1 leading-snug">${card.corretta}</p>
+            </div>
+
+            <div class="bg-white border-2 border-[#E8DFD1] rounded-3xl p-4 shadow-board space-y-3">
+              <div class="flex items-center gap-3">
+                ${renderMascotAvatar('paccozzella', 'w-14 h-14')}
+                <div class="flex-1">
+                  <div class="font-display font-bold text-sm text-[#3D6B57]">Paccozzella racconta...</div>
+                  <p class="text-xs font-semibold text-[#5C544E]">${gameSession.paccozzellaText}</p>
+                </div>
+                <button onclick="speakCardWord('${card.id}', this)" class="w-10 h-10 rounded-2xl bg-[#FDF0EB] text-[#D95D39] flex items-center justify-center shrink-0 active:scale-95" aria-label="Riascolta parola">
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+              </div>
+
+              ${renderObjectVisual(card, 'h-48', true, false)}
+
+              <div class="bg-[#FAF6EE] border border-[#E8DFD1] rounded-2xl p-3.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#8A7F76] mb-1 flex items-center gap-1.5">
+                  <i data-lucide="book-open-text" class="w-3.5 h-3.5 text-[#D95D39]"></i>
+                  Dal libro di Mario D’Agostino
+                </div>
+                <p class="text-[13.5px] text-[#231F20] leading-relaxed font-medium">${card.spiegazione}</p>
+              </div>
+
+              ${card.museoId ? `
+                <div class="bg-[#ECF4F0] border-2 border-[#3D6B57]/30 rounded-2xl p-3 flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-[#3D6B57] text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="landmark" class="w-5 h-5"></i>
+                  </div>
+                  <div class="text-xs text-[#234436] leading-snug">
+                    <strong>Dal vivo al Museo!</strong> Puoi vedere questo oggetto vero al Museo della Civiltà Contadina di Pesco Sannita (<strong>Scheda #${card.museoId}</strong>).
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="bg-[#FFF7E6] border-2 border-[#F4B942] rounded-2xl p-3.5 flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-[#F4B942] text-[#231F20] flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-xs uppercase tracking-wide text-[#9A6E12]">Chiedi a nonno o nonna!</div>
+                  <p class="text-[13px] font-semibold text-[#3A2E14] leading-snug mt-0.5">${card.nonni}</p>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="nextCard()" class="btn-tactile w-full min-h-[56px] bg-[#D95D39] text-white font-display font-bold text-lg rounded-2xl shadow-cta flex items-center justify-center gap-2">
+              <span>${!isEndless && gameSession.index + 1 >= totalInQueue ? 'Completa Stanza!' : 'Prossimo Fattappòsta'}</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>`;
+      }
+
+      document.getElementById('app-main').scrollTop = 0;
+      refreshIcons();
+    }
+
+    function selectOption(optIdx) {
+      if (gameSession.phase !== 'question') return;
+      const opt = gameSession.currentOptions[optIdx];
+      const card = gameSession.queue[gameSession.index];
+      if (!opt || !card) return;
+
+      if (opt.corretta) {
+        playSfx('correct');
+        const firstTry = gameSession.wrongIndices.length === 0;
+
+        if (gameSession.mode === 'endless') {
+          if (firstTry) {
+            gameSession.streak += 1;
+            if (gameSession.streak > state.bestStreak) {
+              state.bestStreak = gameSession.streak;
+            }
+          } else {
+            gameSession.streak = 0;
+          }
+        }
+
+        const isNew = !state.discovered.includes(card.id);
+        gameSession.wasNewDiscovery = isNew;
+        if (isNew) {
+          state.discovered.push(card.id);
+          launchConfetti(22);
+        }
+        saveState();
+
+        gameSession.phase = 'reveal';
+        renderGameView();
+        checkMissionUnlock();
+      } else {
+        playSfx('wrong');
+        if (!gameSession.wrongIndices.includes(optIdx)) {
+          gameSession.wrongIndices.push(optIdx);
+        }
+        if (gameSession.mode === 'endless') {
+          gameSession.streak = 0;
+        }
+        gameSession.codinoText = CODINO_WRONG_QUIPS[Math.floor(Math.random() * CODINO_WRONG_QUIPS.length)];
+
+        const btn = document.getElementById(`opt-btn-${optIdx}`);
+        if (btn) {
+          btn.classList.add('animate-shake');
+          setTimeout(() => renderGameView(), 340);
+        } else {
+          renderGameView();
+        }
+      }
+    }
+
+    function skipCurrentCard() {
+      if (gameSession.mode === 'endless') {
+        gameSession.streak = 0;
+        gameSession.index += 1;
+        if (gameSession.index >= gameSession.queue.length) {
+          gameSession.queue = shuffleArray(CARDS);
+          gameSession.index = 0;
+        }
+      } else {
+        const skipped = gameSession.queue.splice(gameSession.index, 1)[0];
+        gameSession.queue.push(skipped);
+      }
+      prepareCurrentCard();
+      renderGameView();
+      showToast('Fattappòsta rimandato a dopo!');
+    }
+
+    function nextCard() {
+      gameSession.index += 1;
+      if (gameSession.mode === 'endless' && gameSession.index >= gameSession.queue.length) {
+        gameSession.queue = shuffleArray(CARDS);
+        gameSession.index = 0;
+      }
+      if (gameSession.index >= gameSession.queue.length) {
+        renderSessionComplete();
+        return;
+      }
+      prepareCurrentCard();
+      renderGameView();
+    }
+
+    function renderSessionComplete() {
+      const room = getRoomById(gameSession.roomId);
+      playSfx('fanfare');
+      launchConfetti(48);
+
+      document.getElementById('app-main').innerHTML = `
+        <div class="bg-white border-2 border-[#E8DFD1] rounded-3xl p-6 shadow-board text-center space-y-4 animate-pop mt-4">
+          <div class="flex items-center justify-center gap-3">
+            ${renderMascotAvatar('codino', 'w-16 h-16')}
+            ${renderMascotAvatar('paccozzella', 'w-16 h-16')}
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 bg-[#FFF7E6] border border-[#F4B942] text-[#9A6E12] text-xs font-extrabold uppercase px-3 py-1 rounded-full">
+            <i data-lucide="trophy" class="w-4 h-4"></i> Stanza Completata!
+          </div>
+
+          <h2 class="font-display font-bold text-2xl text-[#231F20]">Evviva! Hai esplorato<br><span style="color:${room.colore}">${room.nome}</span>!</h2>
+          <p class="text-sm text-[#5C544E]">
+            Ora conosci <strong>${state.discovered.length} Fattappòsta su 60</strong>. Controlla la tua Soffitta o passa alla prossima stanza!
+          </p>
+
+          <div class="space-y-2.5 pt-2">
+            <button onclick="switchTab('stanze')" class="btn-tactile w-full min-h-[54px] bg-[#D95D39] text-white font-display font-bold text-lg rounded-2xl shadow-cta">
+              Torna alle Stanze
+            </button>
+            <button onclick="switchTab('missioni')" class="btn-tactile w-full min-h-[50px] bg-[#FFF7E6] border-2 border-[#F4B942] text-[#231F20] font-display font-bold text-base rounded-2xl shadow-ocra">
+              Guarda le tue Missioni Premio
+            </button>
+          </div>
+        </div>`;
+      refreshIcons();
+    }
+
+    function checkMissionUnlock() {
+      const newlyUnlocked = MISSIONS.find(
+        m => state.discovered.length >= m.soglia && !state.celebratedMissions.includes(m.id)
+      );
+      if (!newlyUnlocked) return;
+
+      state.celebratedMissions.push(newlyUnlocked.id);
+      saveState();
+
+      setTimeout(() => {
+        playSfx('fanfare');
+        launchConfetti(55);
+        openModal(`
+          <div class="text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-[#FFF7E6] border-2 border-[#F4B942] text-[#D95D39] flex items-center justify-center shadow-ocra">
+              <i data-lucide="${newlyUnlocked.icona}" class="w-8 h-8"></i>
+            </div>
+            <div class="inline-block bg-[#3D6B57] text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              Nuova Missione Sbloccata! (${newlyUnlocked.soglia}/60)
+            </div>
+            <h3 class="font-display font-bold text-2xl text-[#231F20]">${newlyUnlocked.titolo}</h3>
+            <p class="text-sm text-[#5C544E]">${newlyUnlocked.sottotitolo}</p>
+            <div class="grid grid-cols-1 gap-2.5 pt-2">
+              <button onclick="closeModal(); openMissionDetail('${newlyUnlocked.id}')" class="btn-tactile min-h-[52px] bg-[#D95D39] text-white font-display font-bold text-base rounded-2xl shadow-cta">
+                Apri subito la Missione!
+              </button>
+              <button onclick="closeModal()" class="text-xs font-bold text-[#7A716A] py-2">
+                Continua a giocare
+              </button>
+            </div>
+          </div>
+        `);
+      }, 450);
+    }
+
+    /* =========================================================================
+       16. TAB 3: SOFFITTA (ALBUM COLLEZIONABILE 60 FIGURINE — 2 COLONNE PULITE)
+       ========================================================================= */
+    function renderSoffitta() {
+      const museumTotal = CARDS.filter(c => c.museoId !== null).length;
+      const discoveredTotal = state.discovered.length;
+
+      let filtered = CARDS.filter(card => {
+        if (soffittaFilter === 'discovered' && !state.discovered.includes(card.id)) return false;
+        if (soffittaFilter === 'museum' && card.museoId === null) return false;
+        if (soffittaSearch.trim()) {
+          const q = soffittaSearch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const wordNorm = card.parola.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const roomNorm = getRoomById(card.stanza).nome.toLowerCase();
+          const isFound = state.discovered.includes(card.id);
+          const matchMuseo = card.museoId && (`#${card.museoId}`.includes(q) || String(card.museoId) === q);
+          if (!matchMuseo && !(isFound && (wordNorm.includes(q) || roomNorm.includes(q)))) return false;
+        }
+        return true;
+      });
+
+      const cardsGridHtml = filtered.length === 0
+        ? `<div class="col-span-2 bg-white border-2 border-[#E8DFD1] rounded-3xl p-6 text-center text-sm text-[#6E655F]">
+             Nessun Fattappòsta trovato con questo filtro. Gioca nelle Stanze per riempire la Soffitta!
+           </div>`
+        : filtered.map(card => {
+            const isFound = state.discovered.includes(card.id);
+            const room = getRoomById(card.stanza);
+
+            if (!isFound) {
+              return `
+                <div role="button" tabindex="0" onclick="openLockedCardHint('${card.stanza}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLockedCardHint('${card.stanza}');}" class="cursor-pointer w-full min-w-0 bg-[#EFE8DB]/80 border-2 border-dashed border-[#D8CCB8] rounded-2xl p-3 text-center flex flex-col items-center justify-between min-h-[186px] active:scale-95 transition">
+                  <div class="w-full flex justify-end">
+                    ${card.museoId ? `<span class="text-[10px] font-bold bg-[#3D6B57]/15 text-[#3D6B57] px-2 py-0.5 rounded-full">Museo #${card.museoId}</span>` : `<span class="h-4"></span>`}
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl bg-white/75 text-[#A89E93] flex items-center justify-center my-2">
+                    <i data-lucide="lock" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="font-display font-bold text-base text-[#8A7F76]">???</div>
+                    <div class="text-[10px] font-bold uppercase tracking-wide mt-0.5" style="color:${room.colore}">${room.id.toUpperCase()}</div>
+                  </div>
+                </div>`;
+            }
+
+            return `
+              <div role="button" tabindex="0" onclick="openCardDetail('${card.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCardDetail('${card.id}');}" class="btn-tactile cursor-pointer w-full min-w-0 bg-white border-2 border-[#E8DFD1] rounded-2xl p-2 text-left shadow-board-sm flex flex-col justify-between min-h-[186px]">
+                ${renderObjectVisual(card, 'aspect-square', false, true)}
+                <div class="pt-2 px-1">
+                  <div class="font-display font-bold text-sm text-[#231F20] leading-tight line-clamp-2">${card.parola}</div>
+                  <div class="text-[10px] font-bold mt-1 flex items-center justify-between gap-1">
+                    <span class="truncate" style="color:${room.colore}">${room.id.toUpperCase()}</span>
+                    ${card.museoId ? `<span class="text-[#3D6B57] shrink-0">#${card.museoId}</span>` : ''}
+                  </div>
+                </div>
+              </div>`;
+          }).join('');
+
+      document.getElementById('app-main').innerHTML = `
+        <div class="space-y-3.5 animate-pop">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-[#231F20]">La Soffitta</h2>
+              <p class="text-xs text-[#6E655F]">Album dei 60 Fattappòsta di Pesco Sannita</p>
+            </div>
+            <span class="font-display font-bold text-sm bg-white border-2 border-[#E8DFD1] px-3 py-1 rounded-full text-[#D95D39]">
+              ${discoveredTotal}/60
+            </span>
+          </div>
+
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-[#8A7F76] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              value="${soffittaSearch.replace(/"/g, '&quot;')}"
+              oninput="soffittaSearch = this.value; renderSoffitta(); refreshIcons();"
+              placeholder="Cerca parola scoperta o #scheda Museo..."
+              class="w-full bg-white border-2 border-[#E8DFD1] rounded-2xl pl-10 pr-4 py-2.5 text-sm font-medium focus:outline-none focus:border-[#D95D39]"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button onclick="soffittaFilter='all'; renderSoffitta(); refreshIcons();" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border-2 transition ${soffittaFilter==='all' ? 'bg-[#231F20] text-white border-[#231F20]' : 'bg-white text-[#5C544E] border-[#E8DFD1]'}">
+              Tutti (60)
+            </button>
+            <button onclick="soffittaFilter='discovered'; renderSoffitta(); refreshIcons();" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border-2 transition ${soffittaFilter==='discovered' ? 'bg-[#D95D39] text-white border-[#D95D39]' : 'bg-white text-[#5C544E] border-[#E8DFD1]'}">
+              Scoperti (${discoveredTotal})
+            </button>
+            <button onclick="soffittaFilter='museum'; renderSoffitta(); refreshIcons();" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border-2 transition ${soffittaFilter==='museum' ? 'bg-[#3D6B57] text-white border-[#3D6B57]' : 'bg-white text-[#3D6B57] border-[#E8DFD1]'}">
+              🏛️ Al Museo (${museumTotal})
+            </button>
+          </div>
+
+          <div class="soffitta-grid">
+            ${cardsGridHtml}
+          </div>
+        </div>`;
+    }
+
+    function openLockedCardHint(stanzaId) {
+      const room = getRoomById(stanzaId);
+      openModal(`
+        <div class="text-center space-y-4">
+          <div class="flex justify-center">${renderMascotAvatar('codino', 'w-16 h-16')}</div>
+          <h3 class="font-display font-bold text-xl text-[#231F20]">Oggetto ancora misterioso!</h3>
+          <p class="text-sm text-[#5C544E]">
+            Questo Fattappòsta è nascosto nella stanza <strong style="color:${room.colore}">${room.nome}</strong>. Vai a giocare per sbloccarlo e aggiungerlo alla tua Soffitta!
+          </p>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button onclick="closeModal()" class="btn-tactile min-h-[48px] bg-white border-2 border-[#E8DFD1] rounded-2xl font-bold text-sm text-[#231F20]">
+              Chiudi
+            </button>
+            <button onclick="closeModal(); startRoomGame('${room.id}')" class="btn-tactile min-h-[48px] text-white rounded-2xl font-bold text-sm shadow-board-sm" style="background-color:${room.colore}">
+              Vai alla Stanza
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openCardDetail(cardId) {
+      const card = getCardById(cardId);
+      if (!card) return;
+      const room = getRoomById(card.stanza);
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:${room.colore}">${room.nome}</span>
+              <h3 class="font-display font-bold text-2xl text-[#231F20] leading-tight">${card.parola}</h3>
+              <div class="text-xs font-semibold text-[#7A716A]">si legge: <span class="text-[#3D6B57] font-bold">${card.pronuncia}</span></div>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border-2 border-[#E8DFD1] flex items-center justify-center shrink-0">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          ${renderObjectVisual(card, 'h-56', true, false)}
+
+          <button onclick="speakCardWord('${card.id}', this)" class="btn-tactile w-full min-h-[46px] bg-[#FDF0EB] border-2 border-[#D95D39]/30 text-[#D95D39] font-bold text-sm rounded-2xl flex items-center justify-center gap-2">
+            <i data-lucide="volume-2" class="w-5 h-5"></i>
+            <span>Ascolta la pronuncia</span>
+          </button>
+
+          <div class="bg-white border-2 border-[#E8DFD1] rounded-2xl p-3.5 space-y-2">
+            <div class="text-sm font-bold text-[#231F20]">${card.corretta}</div>
+            <p class="text-[13px] text-[#5C544E] leading-relaxed">${card.spiegazione}</p>
+          </div>
+
+          <div class="bg-[#FFF7E6] border-2 border-[#F4B942] rounded-2xl p-3.5 flex items-start gap-2.5">
+            <i data-lucide="message-circle-heart" class="w-5 h-5 text-[#C5892A] shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-display font-bold text-xs uppercase text-[#9A6E12]">Chiedi a nonno o nonna!</div>
+              <p class="text-[13px] font-semibold text-[#3A2E14] mt-0.5">${card.nonni}</p>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       17. TAB 4: MISSIONI PREMIO (6 SCHEDE + CHECKLIST MUSEO + DIPLOMA)
+       ========================================================================= */
+    function renderMissioni() {
+      const count = state.discovered.length;
+      const unlockedList = MISSIONS.filter(m => count >= m.soglia);
+
+      let changed = false;
+      unlockedList.forEach(m => {
+        if (!state.celebratedMissions.includes(m.id)) {
+          state.celebratedMissions.push(m.id);
+          changed = true;
+        }
+      });
+      if (changed) saveState();
+
+      const missionsHtml = MISSIONS.map((m, idx) => {
+        const unlocked = count >= m.soglia;
+        const missing = Math.max(0, m.soglia - count);
+
+        return `
+          <button
+            onclick="${unlocked ? `openMissionDetail('${m.id}')` : `showToast('Scopri altri ${missing} Fattappòsta per sbloccarla!')`}"
+            class="btn-tactile w-full text-left rounded-3xl p-4 border-2 flex items-center gap-3.5 transition ${
+              unlocked
+                ? 'bg-white border-[#E8DFD1] shadow-board'
+                : 'bg-[#F2EBE0]/80 border-dashed border-[#D8CCB8] opacity-85'
+            }"
+          >
+            <div class="w-12 h-12 p-3 rounded-2xl shrink-0 flex items-center justify-center ${unlocked ? 'text-white' : 'bg-[#E5DAC8] text-[#8A7F76]'}" style="${unlocked ? `background-color:${m.colore}` : ''}">
+              <i data-lucide="${unlocked ? m.icona : 'lock'}" class="w-6 h-6"></i>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:${unlocked ? m.colore : '#8A7F76'}">
+                  Missione ${idx + 1} • ${m.soglia} oggetti
+                </span>
+                ${unlocked
+                  ? `<span class="text-[11px] font-bold bg-[#E9F3EE] text-[#3D6B57] px-2 py-0.5 rounded-full">Sbloccata!</span>`
+                  : `<span class="text-[11px] font-bold text-[#8A7F76]">-${missing}</span>`
+                }
+              </div>
+              <h3 class="font-display font-bold text-base text-[#231F20] leading-snug mt-0.5">${m.titolo}</h3>
+              <p class="text-xs text-[#6E655F] line-clamp-1 mt-0.5">${unlocked ? m.sottotitolo : `Scopri ${m.soglia} Fattappòsta per aprire questo premio`}</p>
+            </div>
+
+            <i data-lucide="chevron-right" class="w-5 h-5 text-[#B5AAA0] shrink-0"></i>
+          </button>`;
+      }).join('');
+
+      document.getElementById('app-main').innerHTML = `
+        <div class="space-y-4 animate-pop">
+          <div class="bg-white border-2 border-[#E8DFD1] rounded-3xl p-4 shadow-board flex items-center gap-3">
+            ${renderMascotAvatar('paccozzella', 'w-14 h-14')}
+            <div class="flex-1">
+              <h2 class="font-display font-bold text-xl text-[#231F20]">Missioni Premio</h2>
+              <p class="text-xs text-[#5C544E] leading-snug">
+                Ogni <strong>10 Fattappòsta</strong> scoperti sblocchi una storia, un gioco o un dolce di Pesco Sannita. A <strong>60/60</strong> vinci il Diploma!
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${missionsHtml}
+          </div>
+
+          <div class="rounded-3xl p-4 border-2 ${count >= 60 ? 'bg-[#FFF7E6] border-[#F4B942] shadow-ocra' : 'bg-white border-[#E8DFD1]'} text-center space-y-2.5">
+            <div class="font-display font-bold text-lg text-[#231F20] flex items-center justify-center gap-2">
+              <i data-lucide="scroll-text" class="w-5 h-5 text-[#D95D39]"></i>
+              Diploma «Custode del Pescolano»
+            </div>
+            ${count >= 60 ? `
+              <p class="text-xs text-[#5C4924]">Complimenti! Hai completato tutta la collezione 60/60!</p>
+              <button onclick="openDiplomaModal()" class="btn-tactile w-full min-h-[50px] bg-[#D95D39] text-white font-display font-bold rounded-2xl shadow-cta">
+                Personalizza e Stampa il Diploma
+              </button>
+            ` : `
+              <p class="text-xs text-[#7A716A]">Scopri tutti e 60 gli oggetti (${count}/60) per sbloccare il tuo Diploma ufficiale personalizzato da Pesclum e Biblioteca Comunale!</p>
+            `}
+          </div>
+        </div>`;
+    }
+
+    function openMissionDetail(missionId) {
+      const m = MISSIONS.find(x => x.id === missionId);
+      if (!m) return;
+
+      let extraChecklistHtml = '';
+      if (m.isMuseumChecklist) {
+        const museumCards = CARDS.filter(c => c.museoId !== null).sort((a, b) => a.museoId - b.museoId);
+        const checkedCount = state.museumChecked.length;
+
+        extraChecklistHtml = `
+          <div class="space-y-2.5 mt-3">
+            <div class="flex items-center justify-between bg-[#ECF4F0] px-3.5 py-2 rounded-2xl border border-[#3D6B57]/30">
+              <span class="text-xs font-bold text-[#3D6B57]">Trovati al Museo dal vivo:</span>
+              <span id="museum-check-counter" class="font-display font-bold text-sm text-[#3D6B57]">${checkedCount} / ${museumCards.length}</span>
+            </div>
+
+            <div class="max-h-64 overflow-y-auto space-y-1.5 pr-1">
+              ${museumCards.map(c => {
+                const isChecked = state.museumChecked.includes(c.museoId);
+                return `
+                  <label class="flex items-center gap-2.5 bg-white border-2 ${isChecked ? 'border-[#3D6B57] bg-[#ECF4F0]/50' : 'border-[#E8DFD1]'} rounded-xl px-3 py-2 cursor-pointer">
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleMuseumCheck(${c.museoId})" class="w-4 h-4 accent-[#3D6B57] rounded" />
+                    <span class="text-xs font-extrabold text-[#3D6B57] w-10 shrink-0">#${c.museoId}</span>
+                    <span class="text-sm font-bold text-[#231F20] flex-1">${c.parola}</span>
+                  </label>`;
+              }).join('')}
+            </div>
+
+            <button onclick="openDiplomaModal()" class="btn-tactile w-full min-h-[52px] bg-[#D95D39] text-white font-display font-bold text-base rounded-2xl shadow-cta mt-2 flex items-center justify-center gap-2">
+              <i data-lucide="award" class="w-5 h-5"></i>
+              <span>Apri il tuo Diploma Finale</span>
+            </button>
+          </div>`;
+      }
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl text-white flex items-center justify-center shrink-0" style="background-color:${m.colore}">
+                <i data-lucide="${m.icona}" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-[11px] font-extrabold uppercase" style="color:${m.colore}">Missione Sbloccata</div>
+                <h3 class="font-display font-bold text-xl text-[#231F20] leading-tight">${m.titolo}</h3>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border-2 border-[#E8DFD1] flex items-center justify-center shrink-0">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="text-sm text-[#3A3532] leading-relaxed">
+            ${m.contenuto}
+          </div>
+
+          ${extraChecklistHtml}
+
+          <div class="bg-[#FFF7E6] border-2 border-[#F4B942] rounded-2xl p-3.5 text-xs font-bold text-[#5C4924] leading-relaxed">
+            🎯 ${m.sfida}
+          </div>
+        </div>
+      `);
+    }
+
+    function toggleMuseumCheck(museoId) {
+      const idx = state.museumChecked.indexOf(museoId);
+      if (idx >= 0) state.museumChecked.splice(idx, 1);
+      else state.museumChecked.push(museoId);
+      saveState();
+
+      const counter = document.getElementById('museum-check-counter');
+      if (counter) counter.textContent = `${state.museumChecked.length} / 25`;
+      if (state.museumChecked.length === 25) {
+        playSfx('fanfare');
+        launchConfetti(60);
+        showToast('Hai trovato tutti i 25 tesori al Museo!');
+      }
+    }
+
+    function openDiplomaModal() {
+      const today = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between no-print">
+            <h3 class="font-display font-bold text-xl text-[#231F20]">Diploma Finale</h3>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white border-2 border-[#E8DFD1] flex items-center justify-center">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="no-print">
+            <label class="block text-xs font-bold text-[#6E655F] mb-1">Scrivi il nome del bambino / della bambina:</label>
+            <input
+              type="text"
+              value="${state.childName.replace(/"/g, '&quot;')}"
+              oninput="state.childName = this.value; saveState(); document.getElementById('diploma-name-preview').textContent = this.value.trim() || 'Piccolo Esploratore';"
+              placeholder="Es. Marco, Sofia..."
+              class="w-full bg-white border-2 border-[#E8DFD1] rounded-2xl px-4 py-2.5 text-base font-display font-bold focus:outline-none focus:border-[#D95D39]"
+            />
+          </div>
+
+          <div id="printable-diploma" class="bg-[#FAF6EE] border-4 border-double border-[#D95D39] rounded-3xl p-5 text-center space-y-3 shadow-inner">
+            <!-- Intestazione ufficiale con i due loghi -->
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#E8DFD1]">
+              ${renderPartnerLogo('pesclum', 'w-14 h-14')}
+              <div class="text-[9.5px] font-extrabold uppercase tracking-wider text-[#3D6B57] leading-tight">
+                Associazione Culturale Pesclum<br>Biblioteca Comunale di Pesco Sannita
+              </div>
+              ${renderPartnerLogo('biblioteca', 'w-14 h-14')}
+            </div>
+
+            <div class="flex items-center justify-center gap-3 py-1">
+              ${renderMascotAvatar('codino', 'w-12 h-12')}
+              <i data-lucide="award" class="w-9 h-9 text-[#F4B942]"></i>
+              ${renderMascotAvatar('paccozzella', 'w-12 h-12')}
+            </div>
+
+            <div class="font-display font-bold text-2xl text-[#D95D39] leading-tight">
+              DIPLOMA UFFICIALE<br>
+              <span class="text-lg text-[#231F20]">Custode del Pescolano</span>
+            </div>
+
+            <p class="text-xs text-[#5C544E]">Si conferisce con orgoglio a</p>
+
+            <div id="diploma-name-preview" class="font-display font-bold text-2xl text-[#231F20] border-b-2 border-dashed border-[#D95D39]/50 pb-1 mx-4">
+              ${state.childName.trim() || 'Piccolo Esploratore'}
+            </div>
+
+            <p class="text-xs text-[#5C544E] leading-relaxed">
+              per aver scoperto tutti e <strong>60 i Fattappòsta</strong> della tradizione di Pesco Sannita ispirati al libro di Mario D’Agostino e al Museo della Civiltà Contadina!
+            </p>
+
+            <div class="pt-2 flex items-center justify-between text-[10px] font-bold text-[#7A716A] border-t border-[#E8DFD1]">
+              <span>Pesco Sannita, ${today}</span>
+              <span>Codino &amp; Paccozzella</span>
+            </div>
+          </div>
+
+          <button onclick="window.print()" class="no-print btn-tactile w-full min-h-[52px] bg-[#3D6B57] text-white font-display font-bold text-base rounded-2xl shadow-salvia flex items-center justify-center gap-2">
+            <i data-lucide="printer" class="w-5 h-5"></i>
+            <span>Stampa / Salva Diploma in PDF</span>
+          </button>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       18. AVVIO APPLICAZIONE PROTETTO DA ERRORI
+       ========================================================================= */
+    function bootApp() {
+      try {
+        initPWA();
+        updateHeaderCounters();
+        updateAudioIcon();
+        showWelcome();
+      } catch (err) {
+        const main = document.getElementById('app-main');
+        if (main) {
+          main.innerHTML = `
+            <div class="bg-white border-2 border-[#D95D39] rounded-2xl p-5 text-center space-y-2 mt-6">
+              <div class="font-display font-bold text-lg text-[#D95D39]">Ops, qualcosa si è bloccato</div>
+              <p class="text-xs text-[#5C544E]">Ricarica la pagina o azzera i dati del browser.</p>
+            </div>`;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>

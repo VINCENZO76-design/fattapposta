@@ -1,0 +1,26 @@
+{
+  "name": "Indovina il Fattappòsta! — Pesco Sannita",
+  "short_name": "Fattappòsta!",
+  "description": "60 oggetti misteriosi di una volta, 25 tesori del Museo della Civiltà Contadina e 6 missioni da fare in famiglia.",
+  "lang": "it-IT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EE",
+  "theme_color": "#D95D39",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
